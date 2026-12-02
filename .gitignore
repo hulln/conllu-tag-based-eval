@@ -81,6 +81,7 @@ references/run-comparison-*.md
 
 # AM benchmark transferred/private inputs and provisional generated artifacts
 /am_benchmark/source/
+/am_benchmark/source_*/
 /am_benchmark/gold/
 /am_benchmark/data/gold/
 /am_benchmark/reports/smoke_test/*.tsv

@@ -19,6 +19,7 @@ Read-only: nothing under source/ is modified.
 
 from __future__ import annotations
 
+import argparse
 import csv
 from collections import Counter
 from pathlib import Path
@@ -134,5 +135,15 @@ def main() -> int:
     return 1 if flagged else 0
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--canonical", type=Path, default=CANONICAL_PATH,
+        help="canonical_predictions.tsv to audit (default: reports/canonical_predictions.tsv).",
+    )
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
+    CANONICAL_PATH = parse_args().canonical.resolve()
     raise SystemExit(main())

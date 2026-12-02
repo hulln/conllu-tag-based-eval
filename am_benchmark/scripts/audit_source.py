@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import re
 import sys
@@ -571,5 +572,21 @@ def main() -> int:
     return 1 if has_errors else 0
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--source-dir", type=Path, default=SOURCE_DIR,
+        help="Delivery root holding EN/, NL/ and SL/ (default: source/). Must be inside am_benchmark/.",
+    )
+    parser.add_argument(
+        "--report-path", type=Path, default=REPORT_PATH,
+        help="Report file to write (default: reports/source_audit.txt).",
+    )
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
+    _args = parse_args()
+    SOURCE_DIR = _args.source_dir.resolve()
+    REPORT_PATH = _args.report_path.resolve()
     raise SystemExit(main())

@@ -8,6 +8,7 @@ It does not run model evaluation.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import importlib.util
@@ -44,6 +45,8 @@ TEST_CONDITIONS = ("writtentest", "spokentest", "dialecttest")
 BENCHMARK_DIR = Path(__file__).resolve().parents[1]
 REPO_DIR = BENCHMARK_DIR.parent
 SOURCE_DIR = BENCHMARK_DIR / "source"
+# Aaron's supplied gold stays here whichever delivery --source-dir points at.
+GOLD_DIR = BENCHMARK_DIR / "source" / "gold"
 REPORT_DIR = BENCHMARK_DIR / "reports"
 
 NUMBERED_RE = re.compile(r"^(?P<base>.+)\((?P<number>[0-9]+)\)\.conllu$")
@@ -777,7 +780,7 @@ def alternate_findings(
 
 def gold_candidates() -> list[Path]:
     candidates = []
-    for gold_dir in (SOURCE_DIR / "gold", REPO_DIR / "data" / "gold"):
+    for gold_dir in (GOLD_DIR, REPO_DIR / "data" / "gold"):
         if gold_dir.is_dir():
             candidates.extend(gold_dir.glob("*.conllu"))
     return sorted(candidates, key=display_path)
@@ -1061,6 +1064,19 @@ def report_markdown(
         for run in raw_structural_issues
         for issue in profiles[run["raw"]]["issues"]
     )
+    # The first delivery (August 2026) had an English-content NL Trankit file; later
+    # deliveries may not. Statements about it are made only when the data shows it.
+    nl_trankit_blocked = any(
+        run["language"] == "NL" and run["model"] == "trankit" for run in blocked
+    )
+    collisions = len(runs) - len(canonical_runs)
+    alternate_files = [path for path in physical_files if path.name.endswith(".conllu_")]
+    alternate_languages = "/".join(sorted({path.parent.name for path in alternate_files}))
+    default_source = SOURCE_DIR == BENCHMARK_DIR / "source"
+    rerun_command = "python3 scripts/resolve_source.py" + (
+        "" if default_source
+        else f" --source-dir {display_path(SOURCE_DIR)} --report-dir {display_path(REPORT_DIR)}"
+    )
 
     lines = [
         "# AM benchmark source resolution",
@@ -1070,15 +1086,20 @@ def report_markdown(
         "",
         "## A. Executive conclusion",
         "",
-        f"The 261 physical prediction files encode **{len(runs)} source-named runs** and resolve to "
+        f"The {len(physical_files)} physical prediction files encode **{len(runs)} source-named runs** and resolve to "
         f"**{len(canonical_runs)} canonical logical prediction runs** after Aaron's NL naming clarification. "
         f"AM's `_clean` choice is available for every run, and **{len(clean_pass)}/{len(runs)} clean files pass** "
         "the strengthened CoNLL-U/evaluator structural gate.",
         "",
         f"**Use {len(usable)} canonical clean predictions structurally:** {len(recommended)} spaCy/Stanza runs are "
         f"the recommended initial-debugging subset, while {len(provisional)} other structurally usable runs remain "
-        "provisional because their results may change. The known NL Trankit English-content source file remains "
-        "excluded, while its valid dialect-named counterpart supplies the canonical NL spoken run.",
+        "provisional because their results may change. "
+        + (
+            "The known NL Trankit English-content source file remains "
+            "excluded, while its valid dialect-named counterpart supplies the canonical NL spoken run."
+            if nl_trankit_blocked
+            else f"{len(blocked)} source-named run(s) are excluded as wrong-language content."
+        ),
         "",
         "Aaron's six supplied gold files are authoritative for this handoff. All six canonical language/test "
         "cohorts are therefore gold-ready.",
@@ -1185,15 +1206,21 @@ def report_markdown(
             "## F. Dutch normalisation, duplicates, and invalid files",
             "",
             "Aaron confirmed that NL `dialecttest` and `spokentest` name the same test cohort, so both are "
-            "canonicalised to `spokentest`. This creates two duplicate logical keys:",
+            "canonicalised to `spokentest`. This creates "
+            + {1: "one duplicate logical key", 2: "two duplicate logical keys"}.get(
+                collisions, f"{collisions} duplicate logical keys")
+            + ":",
             "",
             "- Stanza/default: the dialect- and spoken-named clean files are byte-identical; the spoken-named "
             "file is retained and the dialect-named copy is an audited exact alias.",
-            "- Trankit/written+spoken training: the spoken-named file is the known English-content invalid file; "
-            "the distinct, valid Dutch dialect-named file is retained as the canonical spoken run.",
-            "",
         ]
     )
+    if nl_trankit_blocked:
+        lines.append(
+            "- Trankit/written+spoken training: the spoken-named file is the known English-content invalid file; "
+            "the distinct, valid Dutch dialect-named file is retained as the canonical spoken run."
+        )
+    lines.append("")
     for run in blocked:
         clean_profile = profiles[run["clean"]] if run["clean"] else None
         sample = " ".join(clean_profile["sample_forms"]) if clean_profile else ""
@@ -1268,20 +1295,26 @@ def report_markdown(
             f"2. Retain the **{len(provisional)} other selected clean files** as structurally usable but provisional; "
             "their status is `DEFER / RESULT MAY CHANGE` pending result-stability confirmation.",
             "3. Exclude every numbered copy, every raw file, and every `.conllu_` alternate from canonical selection.",
-            "4. Keep the English-content NL Trankit source file excluded; use its valid dialect-named counterpart "
-            "for the canonical NL spoken run.",
+            (
+                "4. Keep the English-content NL Trankit source file excluded; use its valid dialect-named counterpart "
+                "for the canonical NL spoken run."
+                if nl_trankit_blocked
+                else f"4. Wrong-language exclusions in this delivery: {len(blocked)}."
+            ),
             "5. Use the six Aaron-supplied gold files for authoritative evaluation.",
             "",
             "## J. Resolved decisions and remaining metadata",
             "",
             "Gold availability, NL spoken/dialect naming, and treatment of the wrong-language Trankit file are "
             "resolved. The exact source release for EN and NL gold remains descriptive metadata rather than an "
-            "evaluation blocker; the handoff files and their checksums are authoritative. The four EN `.conllu_` "
+            "evaluation blocker; the handoff files and their checksums are authoritative. The "
+            + {4: "four"}.get(len(alternate_files), str(len(alternate_files)))
+            + f" {alternate_languages} `.conllu_` "
             "alternates remain excluded, and non-spaCy/Stanza families remain provisional.",
             "",
             "### Reproducibility note",
             "",
-            "Run `python3 scripts/resolve_source.py` from `am_benchmark/`. The script reads source and gold "
+            f"Run `{rerun_command}` from `am_benchmark/`. The script reads source and gold "
             "candidates, writes only these reports, and performs no evaluation or repair.",
         ]
     )
@@ -1317,9 +1350,8 @@ def print_summary(
     )
     print("Gold readiness: READY — six Aaron-supplied authoritative cohorts mapped")
     print("Reports created:")
-    print("  reports/source_resolution.md")
-    print("  reports/canonical_predictions.tsv")
-    print("  reports/excluded_or_ambiguous_files.tsv")
+    for name in ("source_resolution.md", "canonical_predictions.tsv", "excluded_or_ambiguous_files.tsv"):
+        print(f"  {display_path(REPORT_DIR / name)}")
 
 
 def main() -> int:
@@ -1372,5 +1404,21 @@ def main() -> int:
     return 0
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--source-dir", type=Path, default=SOURCE_DIR,
+        help="Delivery root holding EN/, NL/ and SL/ (default: source/). Must be inside am_benchmark/.",
+    )
+    parser.add_argument(
+        "--report-dir", type=Path, default=REPORT_DIR,
+        help="Directory for the three reports (default: reports/).",
+    )
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
+    _args = parse_args()
+    SOURCE_DIR = _args.source_dir.resolve()
+    REPORT_DIR = _args.report_dir.resolve()
     raise SystemExit(main())

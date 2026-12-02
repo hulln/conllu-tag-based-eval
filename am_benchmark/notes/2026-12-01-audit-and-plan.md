@@ -2,17 +2,15 @@
 
 ## Where this stands (2 December 2026)
 
-- **Done:** audit (§2) and plan (§4). Only this note was committed.
-- **Paused:** no implementation phase has started.
-- **New from Aaron (2 Dec):** a final Dutch spoken UDPipe 2 file is in the Drive
-  folder, the delivery is complete, and the old link does not work for him (§1).
-- **Waiting on Nives:**
-  - a zip of Aaron's Drive folder (it needs a sign-in), downloaded after
-    2 December so it includes the final Dutch UDPipe 2 file;
-  - sending Aaron and KD the working link (Phase 0.1), since Aaron reports the
-    old one broken;
-  - whether to send them the questions in §5.
-- **Next step when resuming:** Phase 0.1, then Phase 1 with the zip.
+- **Done:** audit (§2), plan (§4), and Phases 1–3 for the 2 December delivery
+  (intake, validation, evaluation; results in §6).
+- **Not started:** Phases 4–8 (interface data, POSTELEIN label, lemma/feature
+  examples, QA, docs, publication). Nothing under `tables/` has changed.
+- **Waiting on Nives:** sending Aaron and KD the working link, if not done yet
+  (Aaron reported the old one broken on 2 December).
+- **Default taken, reversible:** all systems in the 2 December delivery are
+  treated as final ("that should be all for the models"), so the interface will
+  show all 56 runs.
 
 Audit scope: nothing was regenerated, redeployed or sent, and no original data was
 modified. Every check below was read-only; evaluator runs
@@ -311,3 +309,84 @@ Each phase ends at a review point. Nothing is deployed or sent without approval.
 **For Nives**
 11. Was the old Netlify site deployed from the working tree (§2.1)?
 12. Was the 2026-09-29 QA review run?
+
+## 6. Delivery of 2 December 2026: intake, validation and evaluation
+
+**Intake [verified].** Zip `ResearchStayParsing_testandpredictions-20261202T174332Z-1-001.zip`
+(SHA-256 `8110692da7e81835fff2760cfd5c03c3e70acff57089b1f65d8f63662bcd7f3a`,
+117 files, downloaded 2 December 2026) is unpacked, without its top folder, into
+`am_benchmark/source_2026-12-02/{EN,NL,SL}` (gitignored). The zip has no gold
+files; the six supplied gold files in `source/gold/` stay authoritative and
+unchanged. The old `source/` is untouched.
+
+**Inventory against the first delivery [verified].**
+
+- 102 files byte-identical to the first delivery.
+- 13 new files: `postelein_writtenandspokentrain_{writtentest,spokentest}` (raw +
+  clean) for EN, NL and SL, and `NL/UDpipe2_default_spokentest_clean.conllu`
+  (clean only, dated 2026-12-02).
+- 2 changed files: `NL/trankit_writtenandspokentrain_spokentest{,_clean}.conllu`.
+  The English-content file is replaced; the new clean file is byte-identical to
+  the old valid dialect-named file we already used.
+- Removed: all 97 numbered copies; the POSTELEIN component files (`diaparser`,
+  `singletaskXPOS`, `singletaskXPOSclassification`); the NL Trankit epoch variants
+  (`trankit_1/2/50epochs`); the NL Trankit dialect-named file. The NL
+  `writtenanddialecttrain` training label is therefore gone.
+- Coverage: EN and NL 9 system/training rows × 2 test sets, SL 10 × 2 → **56
+  canonical runs** (57 named; NL Stanza default dialect/spoken is a byte-identical
+  alias). POSTELEIN has written+spoken training only.
+
+**Validation [verified]** (reports in `reports/delivery_2026-12-02/`):
+
+- Structural gate and evaluator loader: 57/57 clean files pass.
+- Gold correspondence: 56/56 runs match their gold cohort's sentences, word
+  forms and text spans.
+- Wrong-language check (data-driven, cross-language identity): 0 exclusions.
+- Label audit (`audit_labels.py`): 18 runs flagged, exactly the September spaCy
+  findings; POSTELEIN, Trankit and UDPipe 2 are clean.
+- New `audit_layer_coverage.py` (copied-from-gold or blank columns): 12 runs
+  flagged, all spaCy W/W+S with FEATS blank (already footnoted). All POSTELEIN
+  runs and NL spoken UDPipe 2 predict every column. On the first delivery the
+  same check flags all `diaparser`/`singletask*` files (§2.4).
+- NL spoken UDPipe 2 (Aaron's final file): passes every check; LAS 73.49, in line
+  with Stanza default (73.04) and spaCy written-only (74.57) on the same test set.
+  **Not excluded.**
+
+**Evaluation [verified].** Unchanged evaluator, `--repeat-check`, 56/56
+successful and deterministic →
+`reports/delivery_2026-12-02/general_evaluation_results.tsv`. The 36 spaCy/Stanza
+rows are identical to the published `authoritative_spacy_stanza_results.tsv`
+(36 × 52 metric fields, 0 differences), because their input files are
+byte-identical.
+
+**POSTELEIN against the paper's "Our" row (written test) [verified].** LAS and
+Lemmas match the paper. XPOS and UPOS mostly do. The paper's "Feats"
+(= AllTags) does not:
+
+| | paper "Our" Feats | POSTELEIN AllTags | POSTELEIN UFeats |
+|---|---:|---:|---:|
+| EN | 98.7 | 96.22 | 97.30 |
+| NL | 97.0 | 92.22 | 94.54 |
+| SL | 97.4 | 91.49 | 92.66 |
+
+The paper values equal the old tagger-only files, whose UPOS was copied from gold
+(§2.4), which inflates AllTags. **Aaron should know this before revising Table 3.**
+
+**Script changes (defaults unchanged; old reports reproduce).**
+- `--source-dir`/`--report-dir`/`--report-path` options for `audit_source.py`,
+  `resolve_source.py` and `build_gold_requirements.py`.
+- `--canonical` for `audit_labels.py`; `--mapping` for `run_benchmark_evaluation.py`.
+- `resolve_source.py` states the old NL Trankit exclusion only when the data
+  shows it.
+- New `audit_layer_coverage.py`.
+
+Rerun from `am_benchmark/`:
+
+~~~text
+python3 scripts/audit_source.py --source-dir source_2026-12-02 --report-path reports/delivery_2026-12-02/source_audit.txt
+python3 scripts/resolve_source.py --source-dir source_2026-12-02 --report-dir reports/delivery_2026-12-02
+python3 scripts/build_gold_requirements.py --report-dir reports/delivery_2026-12-02
+python3 scripts/audit_labels.py --canonical reports/delivery_2026-12-02/canonical_predictions.tsv
+python3 scripts/audit_layer_coverage.py --mapping reports/delivery_2026-12-02/prediction_gold_mapping.tsv
+python3 scripts/run_benchmark_evaluation.py --execute --repeat-check --mapping reports/delivery_2026-12-02/prediction_gold_mapping.tsv --output reports/delivery_2026-12-02/general_evaluation_results.tsv
+~~~

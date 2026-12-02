@@ -92,6 +92,13 @@ def parse_args() -> argparse.Namespace:
         help="Evaluate each run twice and require identical numeric output.",
     )
     parser.add_argument(
+        "--mapping",
+        help=(
+            "prediction_gold_mapping.tsv to read, relative to am_benchmark/ "
+            "(default: reports/prediction_gold_mapping.tsv)."
+        ),
+    )
+    parser.add_argument(
         "--output",
         help=(
             "TSV output path under am_benchmark/reports/. The authoritative filename "
@@ -254,7 +261,10 @@ def tsv_text(rows: list[dict[str, object]]) -> str:
 
 
 def main() -> int:
+    global MAPPING_PATH
     args = parse_args()
+    if args.mapping:
+        MAPPING_PATH = (BENCHMARK_DIR / args.mapping).resolve()
     candidates = [row for row in load_mapping() if selected_by_filters(row, args)]
     permitted: list[dict[str, str]] = []
     blocked: list[tuple[dict[str, str], str]] = []

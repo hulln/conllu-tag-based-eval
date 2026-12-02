@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import io
@@ -332,11 +333,23 @@ def main() -> int:
         f"{sum(row['initial_debugging'] == 'true' for row in mapping)}"
     )
     print("Reports created:")
-    print("  reports/gold_requirements.tsv")
-    print("  reports/prediction_gold_mapping.tsv")
-    print("  reports/gold_questions.md")
+    for name in ("gold_requirements.tsv", "prediction_gold_mapping.tsv", "gold_questions.md"):
+        print(f"  {display_path(REPORT_DIR / name)}")
     return 0 if ready == len(mapping) else 1
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--report-dir", type=Path, default=REPORT_DIR,
+        help="Directory holding canonical_predictions.tsv; the mapping reports are written there too "
+        "(default: reports/).",
+    )
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
+    _args = parse_args()
+    REPORT_DIR = _args.report_dir.resolve()
+    CANONICAL_PATH = REPORT_DIR / "canonical_predictions.tsv"
     raise SystemExit(main())
