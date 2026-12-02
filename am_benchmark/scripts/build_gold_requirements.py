@@ -329,7 +329,7 @@ def main() -> int:
     print(f"Canonical prediction mappings: {len(mapping)}")
     print(f"Evaluator-compatible mappings: {ready}/{len(mapping)}")
     print(
-        "Initial stable spaCy/Stanza mappings: "
+        "Initial stable mappings: "
         f"{sum(row['initial_debugging'] == 'true' for row in mapping)}"
     )
     print("Reports created:")

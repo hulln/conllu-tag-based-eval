@@ -181,7 +181,14 @@ def build_run(evaluator, row: dict[str, str]) -> dict[str, Any]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.parse_args()
+    parser.add_argument(
+        "--mapping", type=Path,
+        help="prediction_gold_mapping.tsv to select runs from, relative to am_benchmark/ "
+        "(default: reports/prediction_gold_mapping.tsv).",
+    )
+    args = parser.parse_args()
+    if args.mapping:
+        benchmark.MAPPING_PATH = (benchmark.BENCHMARK_DIR / args.mapping).resolve()
     runs = diagnostics.stable_runs(argparse.Namespace(
         language=None, model=None, training_condition=None, test_condition=None))
 

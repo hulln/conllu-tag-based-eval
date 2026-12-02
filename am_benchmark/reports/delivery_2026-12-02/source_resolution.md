@@ -1,12 +1,12 @@
 # AM benchmark source resolution
 
-Generated 2026-12-02T18:59:00+01:00. This is a read-only source-data investigation; no model evaluation was run.
+Generated 2026-12-02T19:11:36+01:00. This is a read-only source-data investigation; no model evaluation was run.
 
 ## A. Executive conclusion
 
 The 117 physical prediction files encode **57 source-named runs** and resolve to **56 canonical logical prediction runs** after Aaron's NL naming clarification. AM's `_clean` choice is available for every run, and **57/57 clean files pass** the strengthened CoNLL-U/evaluator structural gate.
 
-**Use 56 canonical clean predictions structurally:** 36 spaCy/Stanza runs are the recommended initial-debugging subset, while 20 other structurally usable runs remain provisional because their results may change. 0 source-named run(s) are excluded as wrong-language content.
+**Use 56 canonical clean predictions structurally:** 56 final-system runs are the recommended initial-debugging subset, while 0 other structurally usable runs remain provisional because their results may change. 0 source-named run(s) are excluded as wrong-language content.
 
 Aaron's six supplied gold files are authoritative for this handoff. All six canonical language/test cohorts are therefore gold-ready.
 
@@ -104,15 +104,15 @@ The handoff itself establishes benchmark authority. Dataset identities and exact
 
 ## I. Exact recommendation for what to use
 
-1. Use the **36 selected spaCy/Stanza `_clean.conllu` files** marked `USE FOR INITIAL DEBUGGING` in `canonical_predictions.tsv` for the authoritative stable evaluation.
-2. Retain the **20 other selected clean files** as structurally usable but provisional; their status is `DEFER / RESULT MAY CHANGE` pending result-stability confirmation.
+1. Use the **56 selected final-system `_clean.conllu` files** marked `USE FOR INITIAL DEBUGGING` in `canonical_predictions.tsv` for the authoritative stable evaluation.
+2. Retain the **0 other selected clean files** as structurally usable but provisional; their status is `DEFER / RESULT MAY CHANGE` pending result-stability confirmation.
 3. Exclude every numbered copy, every raw file, and every `.conllu_` alternate from canonical selection.
 4. Wrong-language exclusions in this delivery: 0.
 5. Use the six Aaron-supplied gold files for authoritative evaluation.
 
 ## J. Resolved decisions and remaining metadata
 
-Gold availability, NL spoken/dialect naming, and treatment of the wrong-language Trankit file are resolved. The exact source release for EN and NL gold remains descriptive metadata rather than an evaluation blocker; the handoff files and their checksums are authoritative. The four EN `.conllu_` alternates remain excluded, and non-spaCy/Stanza families remain provisional.
+Gold availability, NL spoken/dialect naming, and treatment of the wrong-language Trankit file are resolved. The exact source release for EN and NL gold remains descriptive metadata rather than an evaluation blocker; the handoff files and their checksums are authoritative. The four EN `.conllu_` alternates remain excluded, and non-final-system families remain provisional.
 
 ### Reproducibility note
 

@@ -7,138 +7,128 @@ platform to Aaron Maladry's multilingual benchmark. Prediction preparation is
 separated from evaluation so source provenance, gold correspondence, exclusions,
 and result status remain auditable.
 
-## Current state
+## Current state (delivery of 2 December 2026)
 
-- The 80 source-named prediction runs resolve to 78 canonical logical runs after
-  normalising NL `dialecttest` to `spokentest`.
-- The unnumbered `_clean.conllu` file remains canonical for each retained run.
-- All 78 canonical predictions are structurally usable: 36 spaCy/Stanza runs
-  form the stable evaluated subset and 42 other runs remain provisional.
-- NL Stanza default dialect/spoken files are byte-identical and deduplicated.
-- The NL Trankit spoken-named file containing EN content remains excluded. Its
-  distinct valid dialect-named counterpart supplies the canonical spoken run.
-- Raw files, all 97 numbered copies, and four `.conllu_` alternates are
-  noncanonical.
-- Aaron's six supplied gold files are authoritative and map to EN/NL/SL written
-  and spoken cohorts. All 78 canonical predictions have evaluator-compatible
-  underlying text and sentence spans.
-- The unchanged existing evaluator completed 36/36 stable spaCy/Stanza runs,
-  with identical numeric output on repetition.
-- The local UI bundle contains those 36 authoritative rows across EN, NL, and
-  SL. It remains isolated from the production interactive table.
+Aaron's final delivery is unpacked in `source_2026-12-02/` (gitignored); its
+reports are in `reports/delivery_2026-12-02/`. The first delivery (August 2026,
+`source/`) and its reports in `reports/` are kept unchanged as history.
+
+- 117 files encode 57 source-named runs, which resolve to **56 canonical runs**.
+  NL Stanza default exists under both `dialecttest` and `spokentest`; the two
+  files are byte-identical and count once.
+- The unnumbered `_clean.conllu` file is canonical for every run. All 57 clean
+  files pass the structural gate and the evaluator's loader; no file is excluded.
+- All 56 runs match their gold cohort's sentences, word forms and text spans.
+- Every system in the delivery is treated as final: Aaron called it the complete
+  set of models (email of 2 December 2026). The manifest records this with
+  `--final-system`/`--final-reason`.
+- The unchanged evaluator scores all 56 runs, identically on repetition
+  (`reports/delivery_2026-12-02/authoritative_results.tsv`). The 36 spaCy/Stanza
+  runs have byte-identical inputs to the first delivery and reproduce its
+  published scores exactly.
+- `scripts/audit_labels.py` and `scripts/audit_layer_coverage.py` flag only the
+  known spaCy issues (`reports/label_audit.md`). No column is copied from gold.
+
+The full audit trail and the open questions are in
+`notes/2026-12-01-audit-and-plan.md`.
 
 ## Workflow
 
 ~~~mermaid
 flowchart TD
-    A[Source prediction files] --> B[Resolution and structural validation]
-    B --> C[80 source-named runs]
+    A[Delivery source_2026-12-02] --> B[Audit and resolution]
+    B --> C[57 source-named runs]
     C --> D[NL spoken/dialect normalisation]
-    D --> E[78 canonical logical runs]
-    E --> S[36 stable spaCy/Stanza runs]
-    E --> P[42 usable provisional runs]
-    A --> X[Wrong-language and noncanonical files audited]
+    D --> E[56 canonical runs, all final]
     G[6 authoritative supplied gold cohorts] --> V[Prediction/gold compatibility]
-    S --> V
-    V --> R[36 deterministic authoritative results]
-    R --> U[Local multilingual UI bundle]
+    E --> V
+    V --> L[Label and layer-coverage audits]
+    L --> R[56 deterministic results]
+    R --> U[Interface data: results, diagnostics, layers, examples]
 ~~~
 
 ## Benchmark dimensions
 
-The values are derived from `reports/canonical_predictions.tsv`; not every
-cross-product combination occurs.
+The values are derived from `reports/delivery_2026-12-02/canonical_predictions.tsv`.
+Not every combination occurs.
 
-- Languages: EN, NL, SL.
-- Systems: UDpipe2, UDpipessj, UDPipesst, diaparser, singletaskXPOS,
-  singletaskXPOSclassification, spacy, stanza, trankit, trankit_1epochs,
-  trankit_2epochs, trankit_50epochs.
-- Training conditions: default, writtentrain, writtenandspokentrain,
-  writtenanddialecttrain.
-- Canonical test conditions: writtentest, spokentest. Original NL dialect labels
-  remain in provenance fields.
-- Authoritative metrics currently cover only the stable spaCy/Stanza subset.
-  Historical SL smoke-test files remain under `reports/smoke_test/` as fixtures.
+| System | Display name | Languages | Training conditions |
+|---|---|---|---|
+| `postelein` | POSTELEIN (Aaron's pipeline) | EN, NL, SL | writtenandspokentrain |
+| `spacy` | spaCy | EN, NL, SL | default, writtentrain, writtenandspokentrain |
+| `stanza` | Stanza | EN, NL, SL | default, writtentrain, writtenandspokentrain |
+| `trankit` | Trankit | EN, NL, SL | writtenandspokentrain |
+| `UDpipe2` | UDPipe 2 | EN, NL | default |
+| `UDpipessj`, `UDpipesst` | UDPipe (SSJ model), UDPipe (SST model) | SL | default |
+
+Test conditions are `writtentest` and `spokentest`. The original NL `dialecttest`
+label survives only in provenance fields.
 
 ## Gold readiness
 
-The 78 canonical runs use six shared authoritative gold cohorts:
+Six authoritative gold cohorts, unchanged since August (`source/gold/`):
 
-| Gold cohort | Logical runs | Stable runs | Supplied file |
-|---|---:|---:|---|
-| EN written | 12 | 6 | `source/gold/en_gold_test_written_final_clean.conllu` |
-| EN spoken | 12 | 6 | `source/gold/en_gold_test_spoken_final_clean.conllu` |
-| NL written | 15 | 6 | `source/gold/nl_gold_test_written_final_clean.conllu` |
-| NL spoken | 13 | 6 | `source/gold/nl_gold_test_spoken_final_clean.conllu` |
-| SL written | 13 | 6 | `source/gold/sl_gold_test_written_final_clean.conllu` |
-| SL spoken | 13 | 6 | `source/gold/sl_gold_test_spoken_final_clean.conllu` |
+| Gold cohort | Runs | Supplied file |
+|---|---:|---|
+| EN written | 9 | `source/gold/en_gold_test_written_final_clean.conllu` |
+| EN spoken | 9 | `source/gold/en_gold_test_spoken_final_clean.conllu` |
+| NL written | 9 | `source/gold/nl_gold_test_written_final_clean.conllu` |
+| NL spoken | 9 | `source/gold/nl_gold_test_spoken_final_clean.conllu` |
+| SL written | 10 | `source/gold/sl_gold_test_written_final_clean.conllu` |
+| SL spoken | 10 | `source/gold/sl_gold_test_spoken_final_clean.conllu` |
 
 The supplied SL written file is byte-identical to the repository's SSJ gold.
 The supplied SL spoken file is structurally identical to the repository's SST
 gold but not byte-identical: it adds metadata and changes 10 `MISC` values.
-`reports/gold_requirements.tsv` records checksums, counts, inferred identities,
-exact structure/surface matches, evaluator compatibility, and normalisation.
 
 ## File map
 
-- `source/` — immutable local prediction inputs and `source/gold/` authoritative
-  local gold; these transferred/private inputs remain gitignored.
+- `source/` — the first delivery (August 2026), and `source/gold/`, the
+  authoritative gold. `source_2026-12-02/` — the current delivery. All
+  transferred inputs are gitignored.
 - `scripts/` — audit, resolution, gold mapping, evaluation, and UI build tools.
-- `../tables/am_benchmark/` — the benchmark interface and every bundle the build
-  tools generate. There is one copy of it and it is the deployed one; `tables/` is
-  the site root, as it already is for the v5 comparison table.
-- `reports/source_resolution.md` — source evidence and canonical decisions.
-- `reports/canonical_predictions.tsv` — one row per canonical logical run.
-- `reports/excluded_or_ambiguous_files.tsv` — every noncanonical physical file.
-- `reports/gold_requirements.tsv` — one row per authoritative language/test gold
-  cohort.
-- `reports/prediction_gold_mapping.tsv` — run-to-gold mapping and readiness.
-- `reports/gold_questions.md` — resolved decisions and optional metadata follow-up.
-- `reports/authoritative_spacy_stanza_results.tsv` — 36 authoritative stable rows.
-- `reports/smoke_test/` — historical provisional engineering fixtures.
+- `reports/delivery_2026-12-02/` — the current delivery's resolution, manifests,
+  gold mapping and `authoritative_results.tsv`.
+- `reports/*.tsv`, `reports/source_resolution.md` — the first delivery, kept for
+  traceability (`authoritative_spacy_stanza_results.tsv` has its 36 stable rows).
+- `reports/label_audit.md`, `reports/testset_identification.md`,
+  `reports/kd_written_table_crosscheck.md` — investigations.
+- `notes/` — feedback, correspondence summaries, audit and plan.
+- `../tables/am_benchmark/` — the first interface and the shared generated data.
+  `../tables/am_benchmark_v2/` — the current interface, which reads that data.
 
 ## Reproduce and view
 
-From `am_benchmark/`:
+From `am_benchmark/`, with `R=reports/delivery_2026-12-02`:
 
 ~~~text
-python3 scripts/audit_source.py
-python3 scripts/resolve_source.py
-python3 scripts/build_gold_requirements.py
-python3 scripts/run_benchmark_evaluation.py --execute --initial-debugging-only --model spacy --model stanza --repeat-check
-python3 scripts/build_ui_data.py
-python3 scripts/build_diagnostics_data.py
-python3 scripts/build_examples_data.py
+python3 scripts/audit_source.py --source-dir source_2026-12-02 --report-path $R/source_audit.txt
+python3 scripts/resolve_source.py --source-dir source_2026-12-02 --report-dir $R \
+  --final-system spacy --final-system stanza --final-system trankit --final-system UDpipe2 \
+  --final-system UDpipessj --final-system UDpipesst --final-system postelein \
+  --final-reason "Aaron's email of 2 December 2026 calls this delivery the complete set of models."
+python3 scripts/build_gold_requirements.py --report-dir $R
+python3 scripts/audit_labels.py --canonical $R/canonical_predictions.tsv
+python3 scripts/audit_layer_coverage.py --mapping $R/prediction_gold_mapping.tsv
+python3 scripts/run_benchmark_evaluation.py --execute --initial-debugging-only --repeat-check \
+  --mapping $R/prediction_gold_mapping.tsv --output $R/authoritative_results.tsv
+python3 scripts/build_ui_data.py --input $R/authoritative_results.tsv
+python3 scripts/build_diagnostics_data.py --mapping $R/prediction_gold_mapping.tsv
+python3 scripts/build_layer_errors_v2.py --mapping $R/prediction_gold_mapping.tsv
+python3 scripts/build_examples_data.py --mapping $R/prediction_gold_mapping.tsv
+python3 scripts/build_examples_v2.py --mapping $R/prediction_gold_mapping.tsv   # NL spoken, local only
 cd .. && python3 -m http.server 8000 --bind 127.0.0.1 --directory tables
 ~~~
 
-The authoritative result filename is available only with
-`--initial-debugging-only`, which is additionally restricted to spaCy/Stanza.
-An unrestricted run writes `reports/general_evaluation_results.tsv` instead and
-marks the 42 non-stable system rows as provisional.
+The examples step reads the diagnostics and the layer files, so it runs after
+them. Without options, every script reproduces the first delivery's reports.
 
-Open `http://127.0.0.1:8000/am_benchmark/`. The reader picks a language, a kind of
-test data and a training setup; the table then compares the systems inside that
-context. All available options are derived from the 36-row result bundle, NL exposes
-only the canonical spoken condition, and authoritative rows do not display a
-provisional warning.
+Open `http://127.0.0.1:8000/am_benchmark_v2/`.
 
-Every row carries an `Analyse →` link to `analysis.html`, a second page reporting one
-run alone: five headline metrics, LAS by dependency relation, UPOS accuracy, the
-three dependency error categories, tagging confusions, the complete evaluator output
-and the reproducibility block. Its error and accuracy data is generated separately,
-one file per run, and carries derived counts and annotation labels only — no corpus
-sentence, fragment or token — for every run without exception.
-
-Sentence examples are a second, separate layer under
-`../tables/am_benchmark/data/examples/`, published only for the cohorts whose
-underlying treebank may be redistributed: EN written, EN spoken, NL written, SL
-written and SL spoken, that is 30 of the 36 stable runs. NL spoken has none, because
-its corpus is not identified with enough confidence to establish redistribution
-rights. See `../tables/am_benchmark/README.md` and `scripts/README.md`.
-
-## Next stage
-
-The stable subset and local UI data are complete. Production integration still
-requires review, and the 42 non-spaCy/Stanza runs remain provisional until their
-result stability is confirmed.
+Sentence examples, including those behind the lemma and feature error rows, are
+published only for cohorts whose treebank may be redistributed: EN written, EN
+spoken, NL written, SL written and SL spoken (47 of the 56 runs). NL spoken has
+none, because its corpus is not identified with enough confidence to establish
+redistribution rights (`reports/testset_identification.md`).
+`build_examples_v2.py` writes NL spoken examples into a gitignored folder for
+local viewing only.

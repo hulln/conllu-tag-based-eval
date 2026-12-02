@@ -350,3 +350,33 @@ No speaker, document, audio, MISC or `# text` field is read: the CJVT reader tak
 `sent_id` and token columns and nothing else out of the comment block, so the
 Slovenian spoken gold's speaker and recording comments, GUM's `newdoc`/`meta::*`
 document metadata and the Dutch `archive` labels all stay out of the output.
+
+## Later deliveries (December 2026)
+
+Every script still defaults to the first delivery (`source/`, `reports/`), and
+reproduces its reports. A later delivery is processed with explicit options:
+
+- `audit_source.py --source-dir DIR --report-path FILE`
+- `resolve_source.py --source-dir DIR --report-dir DIR [--final-system NAME ... --final-reason TEXT]`.
+  The final systems become the stable runs (`initial_debugging=true`). The default
+  is spaCy and Stanza, as in the first delivery. The gold stays in `source/gold/`
+  whatever `--source-dir` says.
+- `build_gold_requirements.py --report-dir DIR`
+- `audit_labels.py --canonical FILE`
+- `run_benchmark_evaluation.py --mapping FILE` (stable runs are whatever the
+  manifest marks; there is no separate spaCy/Stanza list any more).
+- `build_diagnostics_data.py`, `build_layer_errors_v2.py`, `build_examples_data.py`
+  and `build_examples_v2.py` take `--mapping FILE`.
+
+`audit_layer_coverage.py --mapping FILE` flags any LEMMA, UPOS, XPOS, FEATS, HEAD or
+DEPREL column that equals gold on every word (copied) or is `_` throughout
+(blank). The first delivery's parser-only and tagger-only component files fail
+this check.
+
+`build_examples_data.py` writes example schema 3. It adds `tags.lemma` and
+`tags.feats`, samples for the rows of the v2 lemma and feature tables, and refuses
+to write a run whose sample counts differ from those tables. Run it after
+`build_layer_errors_v2.py`.
+
+The complete command sequence for the 2 December 2026 delivery is in
+`../README.md`.

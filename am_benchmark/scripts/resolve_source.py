@@ -48,6 +48,13 @@ SOURCE_DIR = BENCHMARK_DIR / "source"
 # Aaron's supplied gold stays here whichever delivery --source-dir points at.
 GOLD_DIR = BENCHMARK_DIR / "source" / "gold"
 REPORT_DIR = BENCHMARK_DIR / "reports"
+# Systems whose results are final (status USE FOR INITIAL DEBUGGING, i.e. stable).
+# The first delivery had only spaCy and Stanza designated stable; a later delivery
+# can name its final systems with --final-system and cite the source with
+# --final-reason.
+DEFAULT_FINAL_SYSTEMS = ("spacy", "stanza")
+FINAL_SYSTEMS = DEFAULT_FINAL_SYSTEMS
+FINAL_REASON = "Clean file passes checks; AM identified spaCy/Stanza as stable debugging systems."
 
 NUMBERED_RE = re.compile(r"^(?P<base>.+)\((?P<number>[0-9]+)\)\.conllu$")
 ORDINARY_ID_RE = re.compile(r"^[1-9][0-9]*$")
@@ -722,18 +729,18 @@ def classify_runs(
             usable = False
             recommended = False
             reason = f"Clean file has {len(clean_issues)} strengthened structural issue(s)."
-        elif str(run["model"]).lower().startswith(("spacy", "stanza")):
+        elif str(run["model"]).lower().startswith(tuple(name.lower() for name in FINAL_SYSTEMS)):
             status = "USE FOR INITIAL DEBUGGING"
             selected = clean
             usable = True
             recommended = True
-            reason = "Clean file passes checks; AM identified spaCy/Stanza as stable debugging systems."
+            reason = FINAL_REASON
         else:
             status = "DEFER / RESULT MAY CHANGE"
             selected = clean
             usable = True
             recommended = False
-            reason = "Clean file passes checks, but non-spaCy/Stanza results may still change."
+            reason = f"Clean file passes checks, but non-{stable_label()} results may still change."
 
         run.update(
             {
@@ -1028,6 +1035,13 @@ def excluded_tsv(
     )
 
 
+def stable_label() -> str:
+    """How the reports name the stable systems: as before for the default set."""
+    if FINAL_SYSTEMS == DEFAULT_FINAL_SYSTEMS:
+        return "spaCy/Stanza"
+    return "final-system"
+
+
 def report_markdown(
     physical_files: list[Path],
     profiles: dict[Path, dict[str, object]],
@@ -1091,7 +1105,7 @@ def report_markdown(
         f"AM's `_clean` choice is available for every run, and **{len(clean_pass)}/{len(runs)} clean files pass** "
         "the strengthened CoNLL-U/evaluator structural gate.",
         "",
-        f"**Use {len(usable)} canonical clean predictions structurally:** {len(recommended)} spaCy/Stanza runs are "
+        f"**Use {len(usable)} canonical clean predictions structurally:** {len(recommended)} {stable_label()} runs are "
         f"the recommended initial-debugging subset, while {len(provisional)} other structurally usable runs remain "
         "provisional because their results may change. "
         + (
@@ -1290,7 +1304,7 @@ def report_markdown(
             "",
             "## I. Exact recommendation for what to use",
             "",
-            f"1. Use the **{len(recommended)} selected spaCy/Stanza `_clean.conllu` files** marked "
+            f"1. Use the **{len(recommended)} selected {stable_label()} `_clean.conllu` files** marked "
             "`USE FOR INITIAL DEBUGGING` in `canonical_predictions.tsv` for the authoritative stable evaluation.",
             f"2. Retain the **{len(provisional)} other selected clean files** as structurally usable but provisional; "
             "their status is `DEFER / RESULT MAY CHANGE` pending result-stability confirmation.",
@@ -1310,7 +1324,7 @@ def report_markdown(
             "evaluation blocker; the handoff files and their checksums are authoritative. The "
             + {4: "four"}.get(len(alternate_files), str(len(alternate_files)))
             + f" {alternate_languages} `.conllu_` "
-            "alternates remain excluded, and non-spaCy/Stanza families remain provisional.",
+            f"alternates remain excluded, and non-{stable_label()} families remain provisional.",
             "",
             "### Reproducibility note",
             "",
@@ -1338,7 +1352,7 @@ def print_summary(
     print(f"Source-named prediction runs: {len(runs)}")
     print(f"Canonical logical prediction runs: {len(canonical)}")
     print(f"Canonical prediction files structurally usable: {len(usable)}")
-    print(f"Recommended initial spaCy/Stanza debugging files: {len(recommended)}")
+    print(f"Recommended initial {stable_label()} debugging files: {len(recommended)}")
     print(f"Other structurally usable but provisional files: {len(provisional)}")
     print(f"Blocked/excluded logical runs: {len(blocked)}")
     for run in blocked:
@@ -1414,6 +1428,14 @@ def parse_args() -> argparse.Namespace:
         "--report-dir", type=Path, default=REPORT_DIR,
         help="Directory for the three reports (default: reports/).",
     )
+    parser.add_argument(
+        "--final-system", action="append",
+        help="A system whose results are final (repeatable; default: spacy and stanza).",
+    )
+    parser.add_argument(
+        "--final-reason",
+        help="Why the --final-system list is final, recorded in the reason column.",
+    )
     return parser.parse_args()
 
 
@@ -1421,4 +1443,9 @@ if __name__ == "__main__":
     _args = parse_args()
     SOURCE_DIR = _args.source_dir.resolve()
     REPORT_DIR = _args.report_dir.resolve()
+    if _args.final_system:
+        if not _args.final_reason:
+            raise SystemExit("--final-system requires --final-reason")
+        FINAL_SYSTEMS = tuple(_args.final_system)
+        FINAL_REASON = f"Clean file passes checks; final system: {_args.final_reason}"
     raise SystemExit(main())

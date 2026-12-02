@@ -55,7 +55,15 @@
      interface never shows an identifier like "writtenandspokentrain" as copy. */
   const LABELS = {
     language: { EN: "English", NL: "Dutch", SL: "Slovenian" },
-    model: { spacy: "spaCy", stanza: "Stanza", trankit: "Trankit" },
+    model: {
+      postelein: "POSTELEIN",
+      spacy: "spaCy",
+      stanza: "Stanza",
+      trankit: "Trankit",
+      UDpipe2: "UDPipe 2",
+      UDpipessj: "UDPipe (SSJ model)",
+      UDpipesst: "UDPipe (SST model)"
+    },
     training_condition: {
       default: "Default",
       writtentrain: "Written",

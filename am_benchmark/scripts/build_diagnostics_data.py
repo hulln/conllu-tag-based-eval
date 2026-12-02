@@ -114,7 +114,7 @@ PROVENANCE_KEYS = {
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Write aggregate CoNLL-U diagnostics for the 36 stable spaCy/Stanza runs. "
+            "Write aggregate CoNLL-U diagnostics for the stable runs. "
             "Reuses the benchmark's own file selection and the unmodified evaluator."
         )
     )
@@ -134,6 +134,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--test-condition", action="append", help="Restrict to a test condition."
+    )
+    parser.add_argument(
+        "--mapping", type=Path,
+        help="prediction_gold_mapping.tsv to select runs from, relative to am_benchmark/ "
+        "(default: reports/prediction_gold_mapping.tsv).",
     )
     parser.add_argument(
         "--dry-run",
@@ -449,6 +454,8 @@ def write_json(path: Path, payload: Any) -> int:
 
 def main() -> int:
     args = parse_args()
+    if args.mapping:
+        benchmark.MAPPING_PATH = (benchmark.BENCHMARK_DIR / args.mapping).resolve()
     runs = stable_runs(args)
     if not runs:
         print("No stable runs selected.", file=sys.stderr)

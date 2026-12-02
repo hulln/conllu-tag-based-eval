@@ -2,15 +2,18 @@
 
 ## Where this stands (2 December 2026)
 
-- **Done:** audit (§2), plan (§4), and Phases 1–3 for the 2 December delivery
-  (intake, validation, evaluation; results in §6).
-- **Not started:** Phases 4–8 (interface data, POSTELEIN label, lemma/feature
-  examples, QA, docs, publication). Nothing under `tables/` has changed.
-- **Waiting on Nives:** sending Aaron and KD the working link, if not done yet
-  (Aaron reported the old one broken on 2 December).
-- **Default taken, reversible:** all systems in the 2 December delivery are
-  treated as final ("that should be all for the models"), so the interface will
-  show all 56 runs.
+- **Done:** audit (§2), plan (§4), Phases 1–3 for the 2 December delivery
+  (§6), and Phases 4–7: interface data, labels, lemma/feature examples, QA and
+  docs (§7). These are committed on the local branch
+  `am-benchmark-2026-12-delivery`, which is **not pushed**. Pushing `tables/` to
+  `main` republishes wip.nhull.eu.
+- **Waiting on Nives:**
+  - review the local page (§7);
+  - then merge to `main` and push (Phase 8), which publishes;
+  - send Aaron and KD the working link if not done yet.
+- **Default taken, reversible:** every system in the 2 December delivery is
+  treated as final ("that should be all for the models"), so the interface shows
+  all 56 runs.
 
 Audit scope: nothing was regenerated, redeployed or sent, and no original data was
 modified. Every check below was read-only; evaluator runs
@@ -389,4 +392,49 @@ python3 scripts/build_gold_requirements.py --report-dir reports/delivery_2026-12
 python3 scripts/audit_labels.py --canonical reports/delivery_2026-12-02/canonical_predictions.tsv
 python3 scripts/audit_layer_coverage.py --mapping reports/delivery_2026-12-02/prediction_gold_mapping.tsv
 python3 scripts/run_benchmark_evaluation.py --execute --repeat-check --mapping reports/delivery_2026-12-02/prediction_gold_mapping.tsv --output reports/delivery_2026-12-02/general_evaluation_results.tsv
+~~~
+
+## 7. Interface update for the 2 December delivery (Phases 4–7)
+
+**Data [verified].**
+- Manifest regenerated with every system final (`--final-system`, citing Aaron's
+  2 December email).
+- `authoritative_results.tsv`: 56 runs, deterministic. Its numbers are identical
+  to the provisional run, which it replaces.
+- `results.js` holds 56 rows and 7 systems. Diagnostics: 56 runs. v2 lemma/feature
+  tables: 56 runs; the 36 existing files are byte-identical. Examples: 47 runs
+  (the five licensed test sets). Dutch spoken examples and layer files stay
+  gitignored.
+- The existing diagnostics files changed only in their provenance path (now
+  `source_2026-12-02/…`; same file hash).
+- With no options, every generator still reproduces the first delivery's output
+  byte-for-byte (checked for the reports and `results.js`).
+
+**Names.** `LABELS.model` in both `app.js` files: POSTELEIN, spaCy, Stanza,
+Trankit, UDPipe 2, "UDPipe (SSJ model)" and "UDPipe (SST model)". Systems sort
+case-insensitively, so POSTELEIN comes first. Two things to confirm with Aaron:
+whether the name is written POSTELEIN or Postelein, and whether the SL UDPipe
+models are UDPipe 2.
+
+**KD's bug fixed.** Lemma and feature rows open example sentences (schema 3 of
+the example files, `tags.lemma`/`tags.feats`). The generator refuses to write a
+run whose sample counts differ from the v2 tables.
+
+**QA [verified]** (Playwright/Chromium, local server, all 56 runs):
+- Part of speech, Lemmas and Features: the first row of each table opens the
+  panel, and its occurrence count equals the row count (168 of 168 sections).
+- No console errors and no failed requests locally. On wip, the 404 for the
+  gitignored `am_benchmark_v2/data/examples/index.json` will remain, as before.
+- No horizontal scroll at 360 px. The v1 page still loads with the new data.
+
+**Error-analysis observation for Aaron [verified].** POSTELEIN's English
+lemmatiser produces invented lemmas, e.g. `cactus → custic` (the raw prediction
+file has `custic`), `mouse → mic`, `Jespersen → Jessevier`. This matches its low
+EN Lemmas score (93.04 written).
+
+**To view locally:**
+
+~~~text
+python3 -m http.server 8000 --bind 127.0.0.1 --directory tables
+# http://127.0.0.1:8000/am_benchmark_v2/
 ~~~

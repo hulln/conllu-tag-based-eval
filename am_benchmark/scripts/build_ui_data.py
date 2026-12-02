@@ -109,8 +109,10 @@ def ordered_values(rows: list[dict[str, str]], field: str) -> list[str]:
         ],
         "test_condition": ["writtentest", "spokentest", "dialecttest"],
     }.get(field, [])
+    # Case-insensitive, so "UDpipe2" sorts among the other names rather than
+    # before all lower-case identifiers.
     return [value for value in preferred if value in values] + sorted(
-        values.difference(preferred)
+        values.difference(preferred), key=lambda value: (value.lower(), value)
     )
 
 

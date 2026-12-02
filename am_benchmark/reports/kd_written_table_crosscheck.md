@@ -201,3 +201,23 @@ additional agreement further supports prediction selection, training-condition a
 parsing, evaluator semantics, and `sl_ssj-ud-test.conllu` as the corresponding written
 test set. It does not change the gold-provenance position: the release and authority of
 that file are still undocumented and still require confirmation from AM/KD.
+
+---
+
+## Correction (2 December 2026)
+
+The coverage paragraph above calls `Our (W)` and `Our (W+S)` "KD's own system, for
+which we hold no predictions". Both parts are wrong:
+
+- "Our" is **Aaron's pipeline**, named **POSTELEIN** since November 2026.
+- The first delivery held its components, not full predictions. `diaparser` is
+  the parser only: its LAS equals "Our" LAS in all six written cells, and its
+  other columns are copied from gold. `singletaskXPOSclassification` is the
+  XPOS/feature tagger only: its XPOS and AllTags equal "Our" XPOS and Feats in all
+  three languages, and its UPOS, lemma and dependency columns are copied from gold.
+
+The 2 December delivery replaces the components with complete POSTELEIN files
+(written + spoken training). Their LAS and Lemmas match the paper's "Our" row, but
+AllTags does not: EN 96.22, NL 92.22, SL 91.49, against 98.7, 97.0 and 97.4 in the
+table. The table's values used gold UPOS. Details:
+`../notes/2026-12-01-audit-and-plan.md`, §2.4 and §6.

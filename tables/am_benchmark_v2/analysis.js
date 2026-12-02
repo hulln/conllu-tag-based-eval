@@ -232,13 +232,30 @@
      ?ex=upos-acc.NOUN, and a merged row as ?ex=upos.merged~A__to__B~B__to__A.
      The pattern is named, never a sentence. */
 
-  const EXAMPLE_SECTIONS = ["dep", "upos", "rel", "upos-acc"];
+  const EXAMPLE_SECTIONS = ["dep", "upos", "lemma", "feats", "rel", "upos-acc"];
   const EXAMPLE_PANELS = {
     rel: "syntax",
     "upos-acc": "morphology",
     dep: "syntax",
-    upos: "morphology"
+    upos: "morphology",
+    lemma: "morphology",
+    feats: "morphology"
   };
+
+  /* The lemma and feature error tables open examples like the part-of-speech table.
+     How the panel names each tag layer: its title, its name in an export, and the
+     word used for the two sides of a pair. */
+  const TAG_PANEL_NAMES = {
+    upos: { title: "Part-of-speech errors", export: "UPOS", fact: "UPOS" },
+    xpos: { title: "XPOS errors", export: "XPOS", fact: "XPOS" },
+    lemma: { title: "Lemma errors", export: "Lemmas", fact: "lemma" },
+    feats: { title: "Feature errors", export: "Features", fact: "feature" }
+  };
+
+  function tagPanelName(section) {
+    return own(TAG_PANEL_NAMES, section) ||
+      { title: section.toUpperCase(), export: section.toUpperCase(), fact: section.toUpperCase() };
+  }
 
   function examplePanel(selection) {
     return selection ? EXAMPLE_PANELS[selection.section] || "" : "";
@@ -872,7 +889,7 @@
         const entry = table && own(table.patterns, key);
         if (!entry) continue;
         total += entry.total;
-        const layer = selection.section.toUpperCase();
+        const layer = tagPanelName(selection.section).fact;
         for (const example of entry.examples) {
           const sentence = exampleSentence(file, example[0]);
           items.push({
@@ -910,7 +927,7 @@
         ? system + " · " + key
         : system + " · " + mergedLabel(selection.keys);
     }
-    return system + " · " + selection.section.toUpperCase() +
+    return system + " · " + tagPanelName(selection.section).export +
       " · " + mergedLabel(selection.keys);
   }
 
@@ -922,8 +939,7 @@
       const reading = DEPENDENCY_CATEGORIES[selection.category];
       return (reading ? reading.heading : selection.category) + merged;
     }
-    const layer = TAG_LAYERS.find(entry => entry.key === selection.section);
-    return (layer ? layer.panelTitle : selection.section.toUpperCase()) + merged;
+    return tagPanelName(selection.section).title + merged;
   }
 
   function exampleNoun(selection) {
@@ -2030,15 +2046,19 @@
     }
 
     if (lemmas) {
-      buildErrorSection(doc, container, {
+      const lemmaController = buildErrorSection(doc, container, {
         heading: "Lemmas",
         headingTag: "h4",
         description: "The most frequent confusions between the correct and the predicted lemma.",
         mergeable: true,
         filterPlaceholder: tagPlaceholder({ placeholder: "" }, lemmas.rows),
         rows: () => pairRows(lemmas.rows),
-        filename: () => slug(data.run.key + "-lemma-errors")
+        filename: () => slug(data.run.key + "-lemma-errors"),
+        onActivate: interactive
+          ? keys => examples.open({ section: "lemma", category: "", keys: keys })
+          : null
       }, clipboard);
+      if (interactive) examples.register("lemma", lemmaController);
     } else if (tags.lemma) {
       /* Only when the layer files are missing: the count alone, from the
          diagnostic set. */
@@ -2056,7 +2076,7 @@
        feature errors it made. */
     if (features) {
       const blank = features.compared > 0 && features.predicted_blank === features.compared;
-      buildErrorSection(doc, container, {
+      const featureController = buildErrorSection(doc, container, {
         heading: "Features",
         headingTag: "h4",
         description: "The most frequent confusions in single universal features. _ means the " +
@@ -2071,8 +2091,12 @@
         mergeable: true,
         filterPlaceholder: "e.g. Case or Number",
         rows: () => pairRows(features.rows),
-        filename: () => slug(data.run.key + "-feature-errors")
+        filename: () => slug(data.run.key + "-feature-errors"),
+        onActivate: interactive
+          ? keys => examples.open({ section: "feats", category: "", keys: keys })
+          : null
       }, clipboard);
+      if (interactive) examples.register("feats", featureController);
     }
 
     setAvailabilityNote(doc, "morph-examples-note", examples);

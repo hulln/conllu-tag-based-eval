@@ -28,7 +28,6 @@ AUTHORITATIVE_RESULTS_PATH = REPORT_DIR / "authoritative_spacy_stanza_results.ts
 GENERAL_RESULTS_PATH = REPORT_DIR / "general_evaluation_results.tsv"
 
 AUTHORITATIVE_GOLD_STATUSES = {"CONFIRMED", "AUTHORITATIVE"}
-STABLE_MODELS = {"spacy", "stanza"}
 PROVISIONAL_FIXTURES = {
     "SL:writtentest": (REPO_DIR / "data/gold/sl_ssj-ud-test.conllu").resolve(),
     "SL:spokentest": (REPO_DIR / "data/gold/sl_sst-ud-test.conllu").resolve(),
@@ -76,7 +75,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--initial-debugging-only",
         action="store_true",
-        help="Select only the stable spaCy/Stanza rows; required for authoritative output.",
+        help="Select only the stable rows (initial_debugging=true in the manifest); required for authoritative output.",
     )
     parser.add_argument("--language", action="append", help="Filter by language.")
     parser.add_argument("--model", action="append", help="Filter by model/system.")
@@ -128,8 +127,13 @@ def selected_by_filters(row: dict[str, str], args: argparse.Namespace) -> bool:
 
 
 def is_stable_result(row: dict[str, str]) -> bool:
-    """Return whether Aaron has designated this system result as stable."""
-    return row.get("initial_debugging") == "true" and row.get("model") in STABLE_MODELS
+    """Return whether Aaron has designated this system result as stable.
+
+    The manifest is the single record of that decision: ``resolve_source.py`` marks
+    stable runs ``initial_debugging=true`` (by default only spaCy and Stanza, as in
+    the first delivery; a later delivery lists its final systems explicitly).
+    """
+    return row.get("initial_debugging") == "true"
 
 
 def resolve_manifest_path(value: str) -> Path:

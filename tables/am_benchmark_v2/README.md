@@ -113,6 +113,13 @@ dark theme (the sun icon switches back), and the browser remembers the choice.
   test data, add a history entry, so Back returns to the previous state of the
   page. Switching tabs and sorting replace the current entry instead.
 
+## Systems
+
+Since the 2 December 2026 delivery the table compares seven system identifiers:
+POSTELEIN (Aaron's pipeline), spaCy, Stanza, Trankit, UDPipe 2 (EN, NL) and the
+two Slovenian UDPipe models (SSJ, SST). All 56 runs are final results. Display
+names are in `LABELS.model` in `app.js`.
+
 ## Lemma and feature errors, and Dutch spoken examples
 
 The prototype shows data the current interface does not have. It is generated
@@ -120,7 +127,7 @@ into the prototype's own `data/` folder; the current interface's data is not
 touched.
 
 - **Features and lemmas:** made by `am_benchmark/scripts/build_layer_errors_v2.py`,
-  into `data/layers/`, for all 36 runs. The feature table counts words whose
+  into `data/layers/`, for all 56 runs. The feature table counts words whose
   universal features differ from gold, using the same word matching as the
   other error tables, and its totals match the evaluator's UFeats counts. Its
   rows list differences one feature at a time (`Case=Nom → Case=Acc`, `_` where
@@ -129,7 +136,12 @@ touched.
 - **Dutch spoken examples:** made by `am_benchmark/scripts/build_examples_v2.py`,
   into `data/examples/`. The page reads these together with the current
   interface's example files, so every test set has examples.
-- **Rows in the feature and lemma tables** do not open example sentences.
+- **Rows in the lemma and feature tables open example sentences** (since
+  December 2026, after KD's report), like the part-of-speech rows. The samples
+  are written by `build_examples_data.py` into the same example files, with the
+  same word matching and pair definitions as the tables; the generator refuses to
+  write a run whose counts differ from its table. For a feature row the panel
+  names the one feature that differs, not the word's full feature set.
 
 **Before publishing:** the source corpus and licence of the Dutch spoken test
 set are not confirmed (`am_benchmark/reports/testset_identification.md`). Do

@@ -39,12 +39,15 @@ sys.path.insert(0, str(REPO_DIR / "scripts"))
 
 import build_diagnostics_data as diagnostics  # noqa: E402  run selection + run keys
 import build_interactive_comparison_table_v2 as v2  # noqa: E402  CJVT error/example semantics
+import build_layer_errors_v2 as layer_errors  # noqa: E402  lemma/feature pair definitions
 import run_benchmark_evaluation as benchmark  # noqa: E402  manifest paths + hashing
 
 # 2 adds ``source.parts``: a cohort whose gold file concatenates two treebanks
 # attributes both instead of naming one of them. The flat ``corpus``/``release``/
 # ``licence`` fields of version 1 are still written and still mean what they did.
-SCHEMA_VERSION = 2
+# 3 adds ``tags.lemma`` and ``tags.feats``: samples for the rows of the v2 lemma and
+# feature error tables, keyed like the other tag layers (``gold__to__predicted``).
+SCHEMA_VERSION = 3
 GENERATOR = "am_benchmark/scripts/build_examples_data.py"
 
 # The panel shows at most this many examples for one error pattern and always
@@ -53,6 +56,8 @@ MAX_EXAMPLES = 25
 
 DEFAULT_OUTPUT_DIR = REPO_DIR / "tables/am_benchmark/data/examples"
 DIAGNOSTICS_DIR = REPO_DIR / "tables/am_benchmark/data/diagnostics"
+# The lemma and feature error tables the samples must agree with.
+LAYER_ERRORS_DIR = layer_errors.OUTPUT_DIR
 
 UD = "https://github.com/UniversalDependencies/"
 
@@ -162,6 +167,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model", action="append", help="Restrict to a system.")
     parser.add_argument(
         "--training-condition", action="append", help="Restrict to a training condition."
+    )
+    parser.add_argument(
+        "--mapping", type=Path,
+        help="prediction_gold_mapping.tsv to select runs from, relative to am_benchmark/ "
+        "(default: reports/prediction_gold_mapping.tsv).",
     )
     parser.add_argument(
         "--dry-run", action="store_true", help="Report the selected runs and write nothing."
@@ -384,6 +394,65 @@ def accuracy_error_index(
     return relations, tags, relation_totals, tag_totals
 
 
+def layer_error_index(
+    pool: SentencePool, gold_path: Path, prediction_path: Path, names: set[str]
+) -> tuple[dict[str, dict[str, list]], dict[str, Counter]]:
+    """Lemma and single-feature error samples, in test-set order.
+
+    Words are matched and pairs are formed exactly as ``build_layer_errors_v2``
+    forms the rows of the v2 lemma and feature tables: sentences aligned by the CJVT
+    profiler, a sentence skipped when its length differs, a word skipped when its
+    form differs; features filtered to the evaluator's universal ones and compared
+    one at a time, with ``_`` where one side lacks the feature. The first
+    MAX_EXAMPLES words of each pattern are kept; the totals count them all.
+    """
+    gold = layer_errors.read_with_feats(gold_path)
+    prediction = layer_errors.read_with_feats(prediction_path)
+    pairs, _, _ = v2.align_sentences(gold, prediction)
+    samples: dict[str, dict[str, list]] = {"lemma": {}, "feats": {}}
+    totals: dict[str, Counter] = {"lemma": Counter(), "feats": Counter()}
+    missing = layer_errors.MISSING
+
+    def add(layer: str, key: str, gold_idx: int, gold_sentence, position: int) -> None:
+        totals[layer][key] += 1
+        examples = samples[layer].setdefault(key, [])
+        if len(examples) < MAX_EXAMPLES:
+            label = gold_sentence.get("sent_id") or str(gold_idx + 1)
+            examples.append([pool.index_of(gold_idx, gold_sentence, label), position])
+
+    for gold_idx, gold_sentence, _pred_idx, prediction_sentence in pairs:
+        gold_tokens, prediction_tokens = gold_sentence["tokens"], prediction_sentence["tokens"]
+        if len(gold_tokens) != len(prediction_tokens):
+            continue
+        for position, (gold_token, prediction_token) in enumerate(zip(gold_tokens, prediction_tokens)):
+            if gold_token["form"] != prediction_token["form"]:
+                continue
+            gold_feats = layer_errors.universal(gold_token["feats"], names)
+            prediction_feats = layer_errors.universal(prediction_token["feats"], names)
+            if gold_feats != prediction_feats:
+                for name in sorted(set(gold_feats) | set(prediction_feats)):
+                    g, p = gold_feats.get(name), prediction_feats.get(name)
+                    if g != p:
+                        key = (f"{name}={g}" if g else missing) + "__to__" + (f"{name}={p}" if p else missing)
+                        add("feats", key, gold_idx, gold_sentence, position)
+            if gold_token["lemma"] != prediction_token["lemma"]:
+                add("lemma", f"{gold_token['lemma']}__to__{prediction_token['lemma']}",
+                    gold_idx, gold_sentence, position)
+    return samples, totals
+
+
+def check_layer_totals(key: str, totals: dict[str, Counter]) -> None:
+    """Refuse to write samples whose counts disagree with the v2 lemma/feature tables."""
+    path = LAYER_ERRORS_DIR / f"{key}.json"
+    if not path.is_file():
+        raise RuntimeError(f"No lemma/feature error table for {key}; run build_layer_errors_v2.py")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for layer, table in (("lemma", "lemmas"), ("feats", "features")):
+        expected = {f"{row[0]}__to__{row[1]}": row[2] for row in data[table]["rows"]}
+        if dict(totals[layer]) != expected:
+            raise RuntimeError(f"{key}: {layer} samples disagree with the {table} error table")
+
+
 def accuracy_error_totals(key: str) -> tuple[dict[str, int], dict[str, int]]:
     """Errors per gold relation and per gold tag, as the aggregate file states them."""
     data = json.loads((DIAGNOSTICS_DIR / f"{key}.json").read_text(encoding="utf-8"))
@@ -492,6 +561,19 @@ def build_run(row: dict[str, str]) -> dict[str, Any]:
             }
         tags[layer] = {"columns": TAG_COLUMNS, "patterns": patterns}
 
+    # Lemma and feature rows of the v2 tables, checked against those tables.
+    names = set(benchmark.load_evaluator().UNIVERSAL_FEATURES)
+    layer_samples, layer_totals = layer_error_index(pool, gold_path, prediction_path, names)
+    check_layer_totals(key, layer_totals)
+    for layer in ("lemma", "feats"):
+        tags[layer] = {
+            "columns": TAG_COLUMNS,
+            "patterns": {
+                pattern: {"total": layer_totals[layer][pattern], "examples": examples}
+                for pattern, examples in sorted(layer_samples[layer].items())
+            },
+        }
+
     # The accuracy tables are clickable as well, so each gold relation and gold tag
     # gets its own error sample drawn from the same sentence pool.
     relation_examples, upos_examples, relation_counts, upos_counts = accuracy_error_index(
@@ -576,6 +658,8 @@ def write_json(path: Path, payload: Any) -> int:
 
 def main() -> int:
     args = parse_args()
+    if args.mapping:
+        diagnostics.benchmark.MAPPING_PATH = (diagnostics.benchmark.BENCHMARK_DIR / args.mapping).resolve()
     runs, skipped = allowlisted_runs(args)
     if not runs:
         print("No allowlisted runs selected.", file=sys.stderr)

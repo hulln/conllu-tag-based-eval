@@ -1,9 +1,9 @@
 window.AM_BENCHMARK_RESULTS = {
   "schema_version": 1,
   "source": {
-    "path": "reports/authoritative_spacy_stanza_results.tsv",
-    "sha256": "388aed50942be46d9e0b96a85b7d904636b6895c297fed69053755868b200e78",
-    "row_count": 36
+    "path": "reports/delivery_2026-12-02/authoritative_results.tsv",
+    "sha256": "c77ad97a219d22c6aaa656f37ebb8d8976c6ad192bf71a78bedec8f352bf8743",
+    "row_count": 56
   },
   "dimensions": {
     "language": [
@@ -12,8 +12,13 @@ window.AM_BENCHMARK_RESULTS = {
       "SL"
     ],
     "model": [
+      "postelein",
       "spacy",
-      "stanza"
+      "stanza",
+      "trankit",
+      "UDpipe2",
+      "UDpipessj",
+      "UDpipesst"
     ],
     "training_condition": [
       "default",
@@ -150,13 +155,417 @@ window.AM_BENCHMARK_RESULTS = {
       "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
       "benchmark_use_notice": "",
       "language": "EN",
+      "model": "UDpipe2",
+      "training_condition": "default",
+      "test_condition": "spokentest",
+      "source_test_condition": "spokentest",
+      "gold_cohort": "EN:spokentest",
+      "gold_file": "am_benchmark/source/gold/en_gold_test_spoken_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/UDpipe2_default_spokentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "67be8258af599f926bd6191833b34c31dd065fca9d5a6d4d5ccaf8cf8fb03c5a",
+      "prediction_sha256": "0f9b02166e5c32728420a60e690124705034e57749d7371da374aac21a6021aa",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 98.02915766738661,
+          "recall": 98.02915766738661,
+          "f1": 98.02915766738661,
+          "aligned_accuracy": 98.02915766738661
+        },
+        "XPOS": {
+          "precision": 98.0381569474442,
+          "recall": 98.0381569474442,
+          "f1": 98.0381569474442,
+          "aligned_accuracy": 98.0381569474442
+        },
+        "UFeats": {
+          "precision": 97.90316774658028,
+          "recall": 97.90316774658028,
+          "f1": 97.90316774658028,
+          "aligned_accuracy": 97.90316774658028
+        },
+        "AllTags": {
+          "precision": 96.61627069834412,
+          "recall": 96.61627069834412,
+          "f1": 96.61627069834412,
+          "aligned_accuracy": 96.61627069834412
+        },
+        "Lemmas": {
+          "precision": 99.15406767458603,
+          "recall": 99.15406767458603,
+          "f1": 99.15406767458603,
+          "aligned_accuracy": 99.15406767458603
+        },
+        "UAS": {
+          "precision": 92.85457163426926,
+          "recall": 92.85457163426926,
+          "f1": 92.85457163426926,
+          "aligned_accuracy": 92.85457163426926
+        },
+        "LAS": {
+          "precision": 90.92872570194385,
+          "recall": 90.92872570194385,
+          "f1": 90.92872570194385,
+          "aligned_accuracy": 90.92872570194385
+        },
+        "CLAS": {
+          "precision": 88.3213952039863,
+          "recall": 88.060860114889,
+          "f1": 88.19093524061262,
+          "aligned_accuracy": 88.060860114889
+        },
+        "MLAS": {
+          "precision": 84.9735284957957,
+          "recall": 84.7228691197019,
+          "f1": 84.84801368265568,
+          "aligned_accuracy": 84.7228691197019
+        },
+        "BLEX": {
+          "precision": 87.2936779819371,
+          "recall": 87.03617450706412,
+          "f1": 87.16473606468165,
+          "aligned_accuracy": 87.03617450706412
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "EN",
+      "model": "UDpipe2",
+      "training_condition": "default",
+      "test_condition": "writtentest",
+      "source_test_condition": "writtentest",
+      "gold_cohort": "EN:writtentest",
+      "gold_file": "am_benchmark/source/gold/en_gold_test_written_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/UDpipe2_default_writtentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "436cd6e67fbc15b5cda785314dc994b51e83c80e67b424b9638f320e9200b880",
+      "prediction_sha256": "3e6ed9a368a3fd498b34dd5d6cdac3c13f16b71f838cefdee41d7df39bafd202",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 98.57101533121202,
+          "recall": 98.57101533121202,
+          "f1": 98.57101533121202,
+          "aligned_accuracy": 98.57101533121202
+        },
+        "XPOS": {
+          "precision": 98.50159097483368,
+          "recall": 98.50159097483368,
+          "f1": 98.50159097483368,
+          "aligned_accuracy": 98.50159097483368
+        },
+        "UFeats": {
+          "precision": 98.00404975412206,
+          "recall": 98.00404975412206,
+          "f1": 98.00404975412206,
+          "aligned_accuracy": 98.00404975412206
+        },
+        "AllTags": {
+          "precision": 97.27509401214927,
+          "recall": 97.27509401214927,
+          "f1": 97.27509401214927,
+          "aligned_accuracy": 97.27509401214927
+        },
+        "Lemmas": {
+          "precision": 99.01070292160833,
+          "recall": 99.01070292160833,
+          "f1": 99.01070292160833,
+          "aligned_accuracy": 99.01070292160833
+        },
+        "UAS": {
+          "precision": 94.41712467457333,
+          "recall": 94.41712467457333,
+          "f1": 94.41712467457333,
+          "aligned_accuracy": 94.41712467457333
+        },
+        "LAS": {
+          "precision": 92.95921319062771,
+          "recall": 92.95921319062771,
+          "f1": 92.95921319062771,
+          "aligned_accuracy": 92.95921319062771
+        },
+        "CLAS": {
+          "precision": 90.4242300632266,
+          "recall": 90.24017911662935,
+          "f1": 90.3321108394458,
+          "aligned_accuracy": 90.24017911662935
+        },
+        "MLAS": {
+          "precision": 87.2017132367938,
+          "recall": 87.0242214532872,
+          "f1": 87.11287693561532,
+          "aligned_accuracy": 87.0242214532872
+        },
+        "BLEX": {
+          "precision": 88.98633489700184,
+          "recall": 88.80521066558111,
+          "f1": 88.89568052159738,
+          "aligned_accuracy": 88.80521066558111
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "EN",
+      "model": "postelein",
+      "training_condition": "writtenandspokentrain",
+      "test_condition": "spokentest",
+      "source_test_condition": "spokentest",
+      "gold_cohort": "EN:spokentest",
+      "gold_file": "am_benchmark/source/gold/en_gold_test_spoken_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/postelein_writtenandspokentrain_spokentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "67be8258af599f926bd6191833b34c31dd065fca9d5a6d4d5ccaf8cf8fb03c5a",
+      "prediction_sha256": "2944073a0195ba82a16fb22e36e702140141927a746ea6e667c52f1ca4f70ffd",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 98.2181425485961,
+          "recall": 98.2181425485961,
+          "f1": 98.2181425485961,
+          "aligned_accuracy": 98.2181425485961
+        },
+        "XPOS": {
+          "precision": 98.2181425485961,
+          "recall": 98.2181425485961,
+          "f1": 98.2181425485961,
+          "aligned_accuracy": 98.2181425485961
+        },
+        "UFeats": {
+          "precision": 97.4712023038157,
+          "recall": 97.4712023038157,
+          "f1": 97.4712023038157,
+          "aligned_accuracy": 97.4712023038157
+        },
+        "AllTags": {
+          "precision": 95.71634269258459,
+          "recall": 95.71634269258459,
+          "f1": 95.71634269258459,
+          "aligned_accuracy": 95.71634269258459
+        },
+        "Lemmas": {
+          "precision": 95.98632109431246,
+          "recall": 95.98632109431246,
+          "f1": 95.98632109431246,
+          "aligned_accuracy": 95.98632109431246
+        },
+        "UAS": {
+          "precision": 94.00647948164146,
+          "recall": 94.00647948164146,
+          "f1": 94.00647948164146,
+          "aligned_accuracy": 94.00647948164146
+        },
+        "LAS": {
+          "precision": 91.75665946724261,
+          "recall": 91.75665946724261,
+          "f1": 91.75665946724261,
+          "aligned_accuracy": 91.75665946724261
+        },
+        "CLAS": {
+          "precision": 89.31902985074626,
+          "recall": 89.19422449930136,
+          "f1": 89.25658354695875,
+          "aligned_accuracy": 89.19422449930136
+        },
+        "MLAS": {
+          "precision": 84.21952736318407,
+          "recall": 84.10184753920198,
+          "f1": 84.16064631399053,
+          "aligned_accuracy": 84.10184753920198
+        },
+        "BLEX": {
+          "precision": 83.4266169154229,
+          "recall": 83.31004502406458,
+          "f1": 83.36829021983998,
+          "aligned_accuracy": 83.31004502406458
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "EN",
+      "model": "postelein",
+      "training_condition": "writtenandspokentrain",
+      "test_condition": "writtentest",
+      "source_test_condition": "writtentest",
+      "gold_cohort": "EN:writtentest",
+      "gold_file": "am_benchmark/source/gold/en_gold_test_written_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/postelein_writtenandspokentrain_writtentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "436cd6e67fbc15b5cda785314dc994b51e83c80e67b424b9638f320e9200b880",
+      "prediction_sha256": "80559d8798651b926f3f559ae8624112b1a24412908085c52d85d8ea601fd133",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 98.73879085912641,
+          "recall": 98.73879085912641,
+          "f1": 98.73879085912641,
+          "aligned_accuracy": 98.73879085912641
+        },
+        "XPOS": {
+          "precision": 98.72722013306335,
+          "recall": 98.72722013306335,
+          "f1": 98.72722013306335,
+          "aligned_accuracy": 98.72722013306335
+        },
+        "UFeats": {
+          "precision": 97.30402082730691,
+          "recall": 97.30402082730691,
+          "f1": 97.30402082730691,
+          "aligned_accuracy": 97.30402082730691
+        },
+        "AllTags": {
+          "precision": 96.21637257737923,
+          "recall": 96.21637257737923,
+          "f1": 96.21637257737923,
+          "aligned_accuracy": 96.21637257737923
+        },
+        "Lemmas": {
+          "precision": 93.04020827306914,
+          "recall": 93.04020827306914,
+          "f1": 93.04020827306914,
+          "aligned_accuracy": 93.04020827306914
+        },
+        "UAS": {
+          "precision": 94.56175875036158,
+          "recall": 94.56175875036158,
+          "f1": 94.56175875036158,
+          "aligned_accuracy": 94.56175875036158
+        },
+        "LAS": {
+          "precision": 92.76829621058721,
+          "recall": 92.76829621058721,
+          "f1": 92.76829621058721,
+          "aligned_accuracy": 92.76829621058721
+        },
+        "CLAS": {
+          "precision": 89.93685068242004,
+          "recall": 89.86362711174435,
+          "f1": 89.90022398696803,
+          "aligned_accuracy": 89.86362711174435
+        },
+        "MLAS": {
+          "precision": 85.02750050926869,
+          "recall": 84.95827396702626,
+          "f1": 84.99287314192628,
+          "aligned_accuracy": 84.95827396702626
+        },
+        "BLEX": {
+          "precision": 79.3848034222856,
+          "recall": 79.32017097496438,
+          "f1": 79.35247403787416,
+          "aligned_accuracy": 79.32017097496438
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "EN",
       "model": "spacy",
       "training_condition": "default",
       "test_condition": "spokentest",
       "source_test_condition": "spokentest",
       "gold_cohort": "EN:spokentest",
       "gold_file": "am_benchmark/source/gold/en_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/EN/spacy_default_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/spacy_default_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -257,7 +666,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "EN:writtentest",
       "gold_file": "am_benchmark/source/gold/en_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/EN/spacy_default_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/spacy_default_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -358,7 +767,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "EN:spokentest",
       "gold_file": "am_benchmark/source/gold/en_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/EN/spacy_writtenandspokentrain_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/spacy_writtenandspokentrain_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -459,7 +868,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "EN:writtentest",
       "gold_file": "am_benchmark/source/gold/en_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/EN/spacy_writtenandspokentrain_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/spacy_writtenandspokentrain_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -560,7 +969,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "EN:spokentest",
       "gold_file": "am_benchmark/source/gold/en_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/EN/spacy_writtentrain_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/spacy_writtentrain_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -661,7 +1070,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "EN:writtentest",
       "gold_file": "am_benchmark/source/gold/en_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/EN/spacy_writtentrain_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/spacy_writtentrain_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -762,7 +1171,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "EN:spokentest",
       "gold_file": "am_benchmark/source/gold/en_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/EN/stanza_default_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/stanza_default_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -863,7 +1272,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "EN:writtentest",
       "gold_file": "am_benchmark/source/gold/en_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/EN/stanza_default_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/stanza_default_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -964,7 +1373,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "EN:spokentest",
       "gold_file": "am_benchmark/source/gold/en_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/EN/stanza_writtenandspokentrain_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/stanza_writtenandspokentrain_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -1065,7 +1474,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "EN:writtentest",
       "gold_file": "am_benchmark/source/gold/en_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/EN/stanza_writtenandspokentrain_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/stanza_writtenandspokentrain_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -1166,7 +1575,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "EN:spokentest",
       "gold_file": "am_benchmark/source/gold/en_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/EN/stanza_writtentrain_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/stanza_writtentrain_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -1267,7 +1676,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "EN:writtentest",
       "gold_file": "am_benchmark/source/gold/en_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/EN/stanza_writtentrain_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/stanza_writtentrain_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -1361,6 +1770,612 @@ window.AM_BENCHMARK_RESULTS = {
       "result_scope": "BENCHMARK EVALUATION",
       "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
       "benchmark_use_notice": "",
+      "language": "EN",
+      "model": "trankit",
+      "training_condition": "writtenandspokentrain",
+      "test_condition": "spokentest",
+      "source_test_condition": "spokentest",
+      "gold_cohort": "EN:spokentest",
+      "gold_file": "am_benchmark/source/gold/en_gold_test_spoken_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/trankit_writtenandspokentrain_spokentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "67be8258af599f926bd6191833b34c31dd065fca9d5a6d4d5ccaf8cf8fb03c5a",
+      "prediction_sha256": "e05d37ad51bb680b07ff7fbcc4cdd711d6a1bf73a1d629ca34e3796352418238",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 95.3203743700504,
+          "recall": 97.6041282712864,
+          "f1": 96.4487342924786,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 98.33513318934484,
+          "recall": 98.33513318934484,
+          "f1": 98.33513318934484,
+          "aligned_accuracy": 98.33513318934484
+        },
+        "XPOS": {
+          "precision": 98.38912886969042,
+          "recall": 98.38912886969042,
+          "f1": 98.38912886969042,
+          "aligned_accuracy": 98.38912886969042
+        },
+        "UFeats": {
+          "precision": 98.47012239020879,
+          "recall": 98.47012239020879,
+          "f1": 98.47012239020879,
+          "aligned_accuracy": 98.47012239020879
+        },
+        "AllTags": {
+          "precision": 97.39020878329734,
+          "recall": 97.39020878329734,
+          "f1": 97.39020878329734,
+          "aligned_accuracy": 97.39020878329734
+        },
+        "Lemmas": {
+          "precision": 98.98308135349171,
+          "recall": 98.98308135349171,
+          "f1": 98.98308135349171,
+          "aligned_accuracy": 98.98308135349171
+        },
+        "UAS": {
+          "precision": 94.24046076313894,
+          "recall": 94.24046076313894,
+          "f1": 94.24046076313894,
+          "aligned_accuracy": 94.24046076313894
+        },
+        "LAS": {
+          "precision": 92.74658027357812,
+          "recall": 92.74658027357812,
+          "f1": 92.74658027357812,
+          "aligned_accuracy": 92.74658027357812
+        },
+        "CLAS": {
+          "precision": 90.69153069153069,
+          "recall": 90.60704859493868,
+          "f1": 90.64926995961478,
+          "aligned_accuracy": 90.60704859493868
+        },
+        "MLAS": {
+          "precision": 87.6923076923077,
+          "recall": 87.61061946902655,
+          "f1": 87.65144454799628,
+          "aligned_accuracy": 87.61061946902655
+        },
+        "BLEX": {
+          "precision": 89.33954933954934,
+          "recall": 89.25632665735135,
+          "f1": 89.29791860826344,
+          "aligned_accuracy": 89.25632665735135
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "EN",
+      "model": "trankit",
+      "training_condition": "writtenandspokentrain",
+      "test_condition": "writtentest",
+      "source_test_condition": "writtentest",
+      "gold_cohort": "EN:writtentest",
+      "gold_file": "am_benchmark/source/gold/en_gold_test_written_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/EN/trankit_writtenandspokentrain_writtentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "436cd6e67fbc15b5cda785314dc994b51e83c80e67b424b9638f320e9200b880",
+      "prediction_sha256": "878d53038302939983ddf31e990ae4e99b7ea8f67b57f9cb1bc3f53908a31d47",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 98.25282036447787,
+          "recall": 99.11871133418934,
+          "f1": 98.68386646910136,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 98.7966444894417,
+          "recall": 98.7966444894417,
+          "f1": 98.7966444894417,
+          "aligned_accuracy": 98.7966444894417
+        },
+        "XPOS": {
+          "precision": 98.61729823546428,
+          "recall": 98.61729823546428,
+          "f1": 98.61729823546428,
+          "aligned_accuracy": 98.61729823546428
+        },
+        "UFeats": {
+          "precision": 98.53051778999132,
+          "recall": 98.53051778999132,
+          "f1": 98.53051778999132,
+          "aligned_accuracy": 98.53051778999132
+        },
+        "AllTags": {
+          "precision": 97.92305467168065,
+          "recall": 97.92305467168065,
+          "f1": 97.92305467168065,
+          "aligned_accuracy": 97.92305467168065
+        },
+        "Lemmas": {
+          "precision": 98.66358113971651,
+          "recall": 98.66358113971651,
+          "f1": 98.66358113971651,
+          "aligned_accuracy": 98.66358113971651
+        },
+        "UAS": {
+          "precision": 94.8510269019381,
+          "recall": 94.8510269019381,
+          "f1": 94.8510269019381,
+          "aligned_accuracy": 94.8510269019381
+        },
+        "LAS": {
+          "precision": 93.58981776106451,
+          "recall": 93.58981776106451,
+          "f1": 93.58981776106451,
+          "aligned_accuracy": 93.58981776106451
+        },
+        "CLAS": {
+          "precision": 91.50280183392766,
+          "recall": 91.40036637492366,
+          "f1": 91.45155541978515,
+          "aligned_accuracy": 91.40036637492366
+        },
+        "MLAS": {
+          "precision": 89.02699949057565,
+          "recall": 88.92733564013841,
+          "f1": 88.9771396568403,
+          "aligned_accuracy": 88.92733564013841
+        },
+        "BLEX": {
+          "precision": 89.5364238410596,
+          "recall": 89.43618970079382,
+          "f1": 89.4862787027137,
+          "aligned_accuracy": 89.43618970079382
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "NL",
+      "model": "UDpipe2",
+      "training_condition": "default",
+      "test_condition": "spokentest",
+      "source_test_condition": "spokentest",
+      "gold_cohort": "NL:spokentest",
+      "gold_file": "am_benchmark/source/gold/nl_gold_test_spoken_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/UDpipe2_default_spokentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "a930b004e6b1a8ae816ee661993e37dec3f8da3321375f5db96ddedbff5083f5",
+      "prediction_sha256": "f523a7e68d76b50c8967c591eb0ef9ca2a33c437cfcef744060c7e8476258bb1",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 93.64789236654167,
+          "recall": 93.64789236654167,
+          "f1": 93.64789236654167,
+          "aligned_accuracy": 93.64789236654167
+        },
+        "XPOS": {
+          "precision": 92.01793890972131,
+          "recall": 92.01793890972131,
+          "f1": 92.01793890972131,
+          "aligned_accuracy": 92.01793890972131
+        },
+        "UFeats": {
+          "precision": 94.22826885752511,
+          "recall": 94.22826885752511,
+          "f1": 94.22826885752511,
+          "aligned_accuracy": 94.22826885752511
+        },
+        "AllTags": {
+          "precision": 90.17128643841036,
+          "recall": 90.17128643841036,
+          "f1": 90.17128643841036,
+          "aligned_accuracy": 90.17128643841036
+        },
+        "Lemmas": {
+          "precision": 96.39902768094368,
+          "recall": 96.39902768094368,
+          "f1": 96.39902768094368,
+          "aligned_accuracy": 96.39902768094368
+        },
+        "UAS": {
+          "precision": 78.6711639563587,
+          "recall": 78.6711639563587,
+          "f1": 78.6711639563587,
+          "aligned_accuracy": 78.6711639563587
+        },
+        "LAS": {
+          "precision": 73.487346661893,
+          "recall": 73.487346661893,
+          "f1": 73.487346661893,
+          "aligned_accuracy": 73.487346661893
+        },
+        "CLAS": {
+          "precision": 70.64744203278892,
+          "recall": 68.2453995049062,
+          "f1": 69.42565005006219,
+          "aligned_accuracy": 68.2453995049062
+        },
+        "MLAS": {
+          "precision": 64.29034548766556,
+          "recall": 62.10444689671627,
+          "f1": 63.17849449315817,
+          "aligned_accuracy": 62.10444689671627
+        },
+        "BLEX": {
+          "precision": 67.68347278396986,
+          "recall": 65.38220644814936,
+          "f1": 66.51294031979126,
+          "aligned_accuracy": 65.38220644814936
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "NL",
+      "model": "UDpipe2",
+      "training_condition": "default",
+      "test_condition": "writtentest",
+      "source_test_condition": "writtentest",
+      "gold_cohort": "NL:writtentest",
+      "gold_file": "am_benchmark/source/gold/nl_gold_test_written_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/UDpipe2_default_writtentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "ac1ec430faa1dbb3fe442aaa8ae03c156a39edca1b537240e3a90cbfd7815dd7",
+      "prediction_sha256": "fbcf24374a97f49c54d17912154b0e69b5dcc4ffe0df069a02a90302ceee0202",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 97.9171349366899,
+          "recall": 97.9171349366899,
+          "f1": 97.9171349366899,
+          "aligned_accuracy": 97.9171349366899
+        },
+        "XPOS": {
+          "precision": 96.83574336305287,
+          "recall": 96.83574336305287,
+          "f1": 96.83574336305287,
+          "aligned_accuracy": 96.83574336305287
+        },
+        "UFeats": {
+          "precision": 77.83771634075073,
+          "recall": 77.83771634075073,
+          "f1": 77.83771634075073,
+          "aligned_accuracy": 77.83771634075073
+        },
+        "AllTags": {
+          "precision": 76.70637596463625,
+          "recall": 76.70637596463625,
+          "f1": 76.70637596463625,
+          "aligned_accuracy": 76.70637596463625
+        },
+        "Lemmas": {
+          "precision": 96.40618366174671,
+          "recall": 96.40618366174671,
+          "f1": 96.40618366174671,
+          "aligned_accuracy": 96.40618366174671
+        },
+        "UAS": {
+          "precision": 95.13998151894309,
+          "recall": 95.13998151894309,
+          "f1": 95.13998151894309,
+          "aligned_accuracy": 95.13998151894309
+        },
+        "LAS": {
+          "precision": 92.2579356159936,
+          "recall": 92.2579356159936,
+          "f1": 92.2579356159936,
+          "aligned_accuracy": 92.2579356159936
+        },
+        "CLAS": {
+          "precision": 88.67052023121387,
+          "recall": 88.60748244912467,
+          "f1": 88.63899013245621,
+          "aligned_accuracy": 88.60748244912467
+        },
+        "MLAS": {
+          "precision": 53.67718986216096,
+          "recall": 53.63902959210877,
+          "f1": 53.65810294248378,
+          "aligned_accuracy": 53.63902959210877
+        },
+        "BLEX": {
+          "precision": 83.33926189417518,
+          "recall": 83.28001421843064,
+          "f1": 83.30962752244643,
+          "aligned_accuracy": 83.28001421843064
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "NL",
+      "model": "postelein",
+      "training_condition": "writtenandspokentrain",
+      "test_condition": "spokentest",
+      "source_test_condition": "spokentest",
+      "gold_cohort": "NL:spokentest",
+      "gold_file": "am_benchmark/source/gold/nl_gold_test_spoken_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/postelein_writtenandspokentrain_spokentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "a930b004e6b1a8ae816ee661993e37dec3f8da3321375f5db96ddedbff5083f5",
+      "prediction_sha256": "a16dae9ac54f90c607086d1c660969004fc18f64b763f2728480f258381c80c9",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 97.14711036575025,
+          "recall": 97.14711036575025,
+          "f1": 97.14711036575025,
+          "aligned_accuracy": 97.14711036575025
+        },
+        "XPOS": {
+          "precision": 95.86387533211479,
+          "recall": 95.86387533211479,
+          "f1": 95.86387533211479,
+          "aligned_accuracy": 95.86387533211479
+        },
+        "UFeats": {
+          "precision": 96.31423241440389,
+          "recall": 96.31423241440389,
+          "f1": 96.31423241440389,
+          "aligned_accuracy": 96.31423241440389
+        },
+        "AllTags": {
+          "precision": 93.31813299666472,
+          "recall": 93.31813299666472,
+          "f1": 93.31813299666472,
+          "aligned_accuracy": 93.31813299666472
+        },
+        "Lemmas": {
+          "precision": 97.97621963858373,
+          "recall": 97.97621963858373,
+          "f1": 97.97621963858373,
+          "aligned_accuracy": 97.97621963858373
+        },
+        "UAS": {
+          "precision": 89.0576419378545,
+          "recall": 89.0576419378545,
+          "f1": 89.0576419378545,
+          "aligned_accuracy": 89.0576419378545
+        },
+        "LAS": {
+          "precision": 86.19156192880966,
+          "recall": 86.19156192880966,
+          "f1": 86.19156192880966,
+          "aligned_accuracy": 86.19156192880966
+        },
+        "CLAS": {
+          "precision": 83.76514333693174,
+          "recall": 83.31295296608906,
+          "f1": 83.53843623368273,
+          "aligned_accuracy": 83.31295296608906
+        },
+        "MLAS": {
+          "precision": 78.2775578745352,
+          "recall": 77.85499120164634,
+          "f1": 78.06570270795639,
+          "aligned_accuracy": 77.85499120164634
+        },
+        "BLEX": {
+          "precision": 81.76502338970852,
+          "recall": 81.32363029019655,
+          "f1": 81.54372953332238,
+          "aligned_accuracy": 81.32363029019655
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "NL",
+      "model": "postelein",
+      "training_condition": "writtenandspokentrain",
+      "test_condition": "writtentest",
+      "source_test_condition": "writtentest",
+      "gold_cohort": "NL:writtentest",
+      "gold_file": "am_benchmark/source/gold/nl_gold_test_written_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/postelein_writtenandspokentrain_writtentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "ac1ec430faa1dbb3fe442aaa8ae03c156a39edca1b537240e3a90cbfd7815dd7",
+      "prediction_sha256": "2c685653a74b48e4ab252d9f9a8386547060f8de22ea23782984f27963c83185",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 98.22931495217402,
+          "recall": 98.22931495217402,
+          "f1": 98.22931495217402,
+          "aligned_accuracy": 98.22931495217402
+        },
+        "XPOS": {
+          "precision": 96.97560000998976,
+          "recall": 96.97560000998976,
+          "f1": 96.97560000998976,
+          "aligned_accuracy": 96.97560000998976
+        },
+        "UFeats": {
+          "precision": 94.54309332933742,
+          "recall": 94.54309332933742,
+          "f1": 94.54309332933742,
+          "aligned_accuracy": 94.54309332933742
+        },
+        "AllTags": {
+          "precision": 92.21547913388777,
+          "recall": 92.21547913388777,
+          "f1": 92.21547913388777,
+          "aligned_accuracy": 92.21547913388777
+        },
+        "Lemmas": {
+          "precision": 95.04008391398816,
+          "recall": 95.04008391398816,
+          "f1": 95.04008391398816,
+          "aligned_accuracy": 95.04008391398816
+        },
+        "UAS": {
+          "precision": 95.3048125671187,
+          "recall": 95.3048125671187,
+          "f1": 95.3048125671187,
+          "aligned_accuracy": 95.3048125671187
+        },
+        "LAS": {
+          "precision": 93.14202941984466,
+          "recall": 93.14202941984466,
+          "f1": 93.14202941984466,
+          "aligned_accuracy": 93.14202941984466
+        },
+        "CLAS": {
+          "precision": 90.29286095780665,
+          "recall": 90.14040700257709,
+          "f1": 90.21656957353137,
+          "aligned_accuracy": 90.14040700257709
+        },
+        "MLAS": {
+          "precision": 79.97596581805234,
+          "recall": 79.84093130720696,
+          "f1": 79.9083915150976,
+          "aligned_accuracy": 79.84093130720696
+        },
+        "BLEX": {
+          "precision": 82.88232152394517,
+          "recall": 82.74237980982849,
+          "f1": 82.81229154622672,
+          "aligned_accuracy": 82.74237980982849
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
       "language": "NL",
       "model": "spacy",
       "training_condition": "default",
@@ -1368,7 +2383,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "NL:spokentest",
       "gold_file": "am_benchmark/source/gold/nl_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/NL/spacy_default_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/spacy_default_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -1469,7 +2484,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "NL:writtentest",
       "gold_file": "am_benchmark/source/gold/nl_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/NL/spacy_default_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/spacy_default_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -1570,7 +2585,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "NL:spokentest",
       "gold_file": "am_benchmark/source/gold/nl_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/NL/spacy_writtenandspokentrain_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/spacy_writtenandspokentrain_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -1671,7 +2686,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "NL:writtentest",
       "gold_file": "am_benchmark/source/gold/nl_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/NL/spacy_writtenandspokentrain_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/spacy_writtenandspokentrain_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -1772,7 +2787,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "NL:spokentest",
       "gold_file": "am_benchmark/source/gold/nl_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/NL/spacy_writtentrain_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/spacy_writtentrain_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -1873,7 +2888,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "NL:writtentest",
       "gold_file": "am_benchmark/source/gold/nl_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/NL/spacy_writtentrain_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/spacy_writtentrain_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -1974,7 +2989,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "NL:spokentest",
       "gold_file": "am_benchmark/source/gold/nl_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/NL/stanza_default_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/stanza_default_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -2075,7 +3090,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "NL:writtentest",
       "gold_file": "am_benchmark/source/gold/nl_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/NL/stanza_default_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/stanza_default_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -2176,7 +3191,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "NL:spokentest",
       "gold_file": "am_benchmark/source/gold/nl_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/NL/stanza_writtenandspokentrain_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/stanza_writtenandspokentrain_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -2277,7 +3292,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "NL:writtentest",
       "gold_file": "am_benchmark/source/gold/nl_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/NL/stanza_writtenandspokentrain_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/stanza_writtenandspokentrain_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -2378,7 +3393,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "NL:spokentest",
       "gold_file": "am_benchmark/source/gold/nl_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/NL/stanza_writtentrain_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/stanza_writtentrain_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -2479,7 +3494,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "NL:writtentest",
       "gold_file": "am_benchmark/source/gold/nl_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/NL/stanza_writtentrain_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/stanza_writtentrain_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -2573,6 +3588,814 @@ window.AM_BENCHMARK_RESULTS = {
       "result_scope": "BENCHMARK EVALUATION",
       "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
       "benchmark_use_notice": "",
+      "language": "NL",
+      "model": "trankit",
+      "training_condition": "writtenandspokentrain",
+      "test_condition": "spokentest",
+      "source_test_condition": "spokentest",
+      "gold_cohort": "NL:spokentest",
+      "gold_file": "am_benchmark/source/gold/nl_gold_test_spoken_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/trankit_writtenandspokentrain_spokentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "a930b004e6b1a8ae816ee661993e37dec3f8da3321375f5db96ddedbff5083f5",
+      "prediction_sha256": "16c1c5c3b988579adf7bca63a278bac11cfd1fb5b671f326cc63782c348eb64d",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 96.54412180368953,
+          "recall": 96.54412180368953,
+          "f1": 96.54412180368953,
+          "aligned_accuracy": 96.54412180368953
+        },
+        "XPOS": {
+          "precision": 95.1195613258211,
+          "recall": 95.1195613258211,
+          "f1": 95.1195613258211,
+          "aligned_accuracy": 95.1195613258211
+        },
+        "UFeats": {
+          "precision": 96.33307580696828,
+          "recall": 96.33307580696828,
+          "f1": 96.33307580696828,
+          "aligned_accuracy": 96.33307580696828
+        },
+        "AllTags": {
+          "precision": 93.80806120333904,
+          "recall": 93.80806120333904,
+          "f1": 93.80806120333904,
+          "aligned_accuracy": 93.80806120333904
+        },
+        "Lemmas": {
+          "precision": 97.4957131281916,
+          "recall": 97.4957131281916,
+          "f1": 97.4957131281916,
+          "aligned_accuracy": 97.4957131281916
+        },
+        "UAS": {
+          "precision": 86.28201021311877,
+          "recall": 86.28201021311877,
+          "f1": 86.28201021311877,
+          "aligned_accuracy": 86.28201021311877
+        },
+        "LAS": {
+          "precision": 82.54724980685523,
+          "recall": 82.54724980685523,
+          "f1": 82.54724980685523,
+          "aligned_accuracy": 82.54724980685523
+        },
+        "CLAS": {
+          "precision": 80.15951843491347,
+          "recall": 79.43272987563005,
+          "f1": 79.79446924528867,
+          "aligned_accuracy": 79.43272987563005
+        },
+        "MLAS": {
+          "precision": 74.96764484574868,
+          "recall": 74.2879298517701,
+          "f1": 74.62623962608981,
+          "aligned_accuracy": 74.2879298517701
+        },
+        "BLEX": {
+          "precision": 77.64936042136945,
+          "recall": 76.94533090757255,
+          "f1": 77.29574257722383,
+          "aligned_accuracy": 76.94533090757255
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "NL",
+      "model": "trankit",
+      "training_condition": "writtenandspokentrain",
+      "test_condition": "writtentest",
+      "source_test_condition": "writtentest",
+      "gold_cohort": "NL:writtentest",
+      "gold_file": "am_benchmark/source/gold/nl_gold_test_written_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/NL/trankit_writtenandspokentrain_writtentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "ac1ec430faa1dbb3fe442aaa8ae03c156a39edca1b537240e3a90cbfd7815dd7",
+      "prediction_sha256": "3aa6859ff47228f4fbfcf165046cfbc2ce9375d51202d02c87c9d341239639d0",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 96.76581503958442,
+          "recall": 96.76581503958442,
+          "f1": 96.76581503958442,
+          "aligned_accuracy": 96.76581503958442
+        },
+        "XPOS": {
+          "precision": 95.52208985789565,
+          "recall": 95.52208985789565,
+          "f1": 95.52208985789565,
+          "aligned_accuracy": 95.52208985789565
+        },
+        "UFeats": {
+          "precision": 96.54104542843585,
+          "recall": 96.54104542843585,
+          "f1": 96.54104542843585,
+          "aligned_accuracy": 96.54104542843585
+        },
+        "AllTags": {
+          "precision": 94.52061636822258,
+          "recall": 94.52061636822258,
+          "f1": 94.52061636822258,
+          "aligned_accuracy": 94.52061636822258
+        },
+        "Lemmas": {
+          "precision": 95.31230488749031,
+          "recall": 95.31230488749031,
+          "f1": 95.31230488749031,
+          "aligned_accuracy": 95.31230488749031
+        },
+        "UAS": {
+          "precision": 92.37281786169177,
+          "recall": 92.37281786169177,
+          "f1": 92.37281786169177,
+          "aligned_accuracy": 92.37281786169177
+        },
+        "LAS": {
+          "precision": 89.56569516245848,
+          "recall": 89.56569516245848,
+          "f1": 89.56569516245848,
+          "aligned_accuracy": 89.56569516245848
+        },
+        "CLAS": {
+          "precision": 85.59058614564832,
+          "recall": 85.64382831245001,
+          "f1": 85.61719895171679,
+          "aligned_accuracy": 85.64382831245001
+        },
+        "MLAS": {
+          "precision": 78.69005328596803,
+          "recall": 78.73900293255132,
+          "f1": 78.7145204992671,
+          "aligned_accuracy": 78.73900293255132
+        },
+        "BLEX": {
+          "precision": 78.75222024866785,
+          "recall": 78.80120856660446,
+          "f1": 78.7767067916315,
+          "aligned_accuracy": 78.80120856660446
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "SL",
+      "model": "UDpipessj",
+      "training_condition": "default",
+      "test_condition": "spokentest",
+      "source_test_condition": "spokentest",
+      "gold_cohort": "SL:spokentest",
+      "gold_file": "am_benchmark/source/gold/sl_gold_test_spoken_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/UDpipessj_default_spokentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "7192fa2003550eb739d7aa3f38fc35fff5c1834829473fd66f9965b72b1e0354",
+      "prediction_sha256": "6e36c008ccc6e686d9fbc2534fe490d9d42817a4cd23f162f4eac206359938ce",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 98.60176527134493,
+          "recall": 98.60176527134493,
+          "f1": 98.60176527134493,
+          "aligned_accuracy": 98.60176527134493
+        },
+        "XPOS": {
+          "precision": 96.9675784322293,
+          "recall": 96.9675784322293,
+          "f1": 96.9675784322293,
+          "aligned_accuracy": 96.9675784322293
+        },
+        "UFeats": {
+          "precision": 97.02001223455387,
+          "recall": 97.02001223455387,
+          "f1": 97.02001223455387,
+          "aligned_accuracy": 97.02001223455387
+        },
+        "AllTags": {
+          "precision": 96.31215590317225,
+          "recall": 96.31215590317225,
+          "f1": 96.31215590317225,
+          "aligned_accuracy": 96.31215590317225
+        },
+        "Lemmas": {
+          "precision": 99.02123568994145,
+          "recall": 99.02123568994145,
+          "f1": 99.02123568994145,
+          "aligned_accuracy": 99.02123568994145
+        },
+        "UAS": {
+          "precision": 86.06134754871975,
+          "recall": 86.06134754871975,
+          "f1": 86.06134754871975,
+          "aligned_accuracy": 86.06134754871975
+        },
+        "LAS": {
+          "precision": 83.28235602551779,
+          "recall": 83.28235602551779,
+          "f1": 83.28235602551779,
+          "aligned_accuracy": 83.28235602551779
+        },
+        "CLAS": {
+          "precision": 80.25254830366652,
+          "recall": 79.39494280553883,
+          "f1": 79.82144208216691,
+          "aligned_accuracy": 79.39494280553883
+        },
+        "MLAS": {
+          "precision": 75.73406359348851,
+          "recall": 74.92474413004214,
+          "f1": 75.32723008246954,
+          "aligned_accuracy": 74.92474413004214
+        },
+        "BLEX": {
+          "precision": 79.2332268370607,
+          "recall": 78.38651414810354,
+          "f1": 78.80759627752137,
+          "aligned_accuracy": 78.38651414810354
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "SL",
+      "model": "UDpipessj",
+      "training_condition": "default",
+      "test_condition": "writtentest",
+      "source_test_condition": "writtentest",
+      "gold_cohort": "SL:writtentest",
+      "gold_file": "am_benchmark/source/gold/sl_gold_test_written_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/UDpipessj_default_writtentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "c14d5d2f4f20a7ad43e0f598a2e18c5e41f08364ab36be1c87d6d9eae7f5c8b0",
+      "prediction_sha256": "dda4b4c4eda0c2705f207cb219ebb16345ed911965eacb6b524441dc9ebd2f34",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 98.90731860702775,
+          "recall": 98.90731860702775,
+          "f1": 98.90731860702775,
+          "aligned_accuracy": 98.90731860702775
+        },
+        "XPOS": {
+          "precision": 97.09928464743338,
+          "recall": 97.09928464743338,
+          "f1": 97.09928464743338,
+          "aligned_accuracy": 97.09928464743338
+        },
+        "UFeats": {
+          "precision": 97.1582422765506,
+          "recall": 97.1582422765506,
+          "f1": 97.1582422765506,
+          "aligned_accuracy": 97.1582422765506
+        },
+        "AllTags": {
+          "precision": 96.65513717475042,
+          "recall": 96.65513717475042,
+          "f1": 96.65513717475042,
+          "aligned_accuracy": 96.65513717475042
+        },
+        "Lemmas": {
+          "precision": 98.73437622828394,
+          "recall": 98.73437622828394,
+          "f1": 98.73437622828394,
+          "aligned_accuracy": 98.73437622828394
+        },
+        "UAS": {
+          "precision": 94.65057778476535,
+          "recall": 94.65057778476535,
+          "f1": 94.65057778476535,
+          "aligned_accuracy": 94.65057778476535
+        },
+        "LAS": {
+          "precision": 93.1019573932867,
+          "recall": 93.1019573932867,
+          "f1": 93.1019573932867,
+          "aligned_accuracy": 93.1019573932867
+        },
+        "CLAS": {
+          "precision": 91.05022831050228,
+          "recall": 90.99680552839168,
+          "f1": 91.0235090808308,
+          "aligned_accuracy": 90.99680552839168
+        },
+        "MLAS": {
+          "precision": 87.52772341813437,
+          "recall": 87.47636742942827,
+          "f1": 87.50203788842154,
+          "aligned_accuracy": 87.47636742942827
+        },
+        "BLEX": {
+          "precision": 89.63470319634703,
+          "recall": 89.58211095899341,
+          "f1": 89.60839936091818,
+          "aligned_accuracy": 89.58211095899341
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "SL",
+      "model": "UDpipesst",
+      "training_condition": "default",
+      "test_condition": "spokentest",
+      "source_test_condition": "spokentest",
+      "gold_cohort": "SL:spokentest",
+      "gold_file": "am_benchmark/source/gold/sl_gold_test_spoken_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/UDpipesst_default_spokentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "7192fa2003550eb739d7aa3f38fc35fff5c1834829473fd66f9965b72b1e0354",
+      "prediction_sha256": "840085c3eb3cc670f2586b870f6adf17192249360b3e62a145589c02258d0d51",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 98.67167700777767,
+          "recall": 98.67167700777767,
+          "f1": 98.67167700777767,
+          "aligned_accuracy": 98.67167700777767
+        },
+        "XPOS": {
+          "precision": 96.94136153106703,
+          "recall": 96.94136153106703,
+          "f1": 96.94136153106703,
+          "aligned_accuracy": 96.94136153106703
+        },
+        "UFeats": {
+          "precision": 97.124879839203,
+          "recall": 97.124879839203,
+          "f1": 97.124879839203,
+          "aligned_accuracy": 97.124879839203
+        },
+        "AllTags": {
+          "precision": 96.34711177138863,
+          "recall": 96.34711177138863,
+          "f1": 96.34711177138863,
+          "aligned_accuracy": 96.34711177138863
+        },
+        "Lemmas": {
+          "precision": 99.10862536048239,
+          "recall": 99.10862536048239,
+          "f1": 99.10862536048239,
+          "aligned_accuracy": 99.10862536048239
+        },
+        "UAS": {
+          "precision": 86.34973346150485,
+          "recall": 86.34973346150485,
+          "f1": 86.34973346150485,
+          "aligned_accuracy": 86.34973346150485
+        },
+        "LAS": {
+          "precision": 83.5445250371406,
+          "recall": 83.5445250371406,
+          "f1": 83.5445250371406,
+          "aligned_accuracy": 83.5445250371406
+        },
+        "CLAS": {
+          "precision": 80.27697458529904,
+          "recall": 79.39494280553883,
+          "f1": 79.83352251229662,
+          "aligned_accuracy": 79.39494280553883
+        },
+        "MLAS": {
+          "precision": 76.03104550296759,
+          "recall": 75.19566526189043,
+          "f1": 75.61104805145668,
+          "aligned_accuracy": 75.19566526189043
+        },
+        "BLEX": {
+          "precision": 79.34865317303303,
+          "recall": 78.47682119205298,
+          "f1": 78.91032917139614,
+          "aligned_accuracy": 78.47682119205298
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "SL",
+      "model": "UDpipesst",
+      "training_condition": "default",
+      "test_condition": "writtentest",
+      "source_test_condition": "writtentest",
+      "gold_cohort": "SL:writtentest",
+      "gold_file": "am_benchmark/source/gold/sl_gold_test_written_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/UDpipesst_default_writtentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "c14d5d2f4f20a7ad43e0f598a2e18c5e41f08364ab36be1c87d6d9eae7f5c8b0",
+      "prediction_sha256": "692d070dfa2b77e795cd4d14c036c34361e9fd1e8c184d4fd918e10286ba92b4",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 98.84049996069491,
+          "recall": 98.84049996069491,
+          "f1": 98.84049996069491,
+          "aligned_accuracy": 98.84049996069491
+        },
+        "XPOS": {
+          "precision": 96.95778633755208,
+          "recall": 96.95778633755208,
+          "f1": 96.95778633755208,
+          "aligned_accuracy": 96.95778633755208
+        },
+        "UFeats": {
+          "precision": 97.09535413882556,
+          "recall": 97.09535413882556,
+          "f1": 97.09535413882556,
+          "aligned_accuracy": 97.09535413882556
+        },
+        "AllTags": {
+          "precision": 96.53329140790818,
+          "recall": 96.53329140790818,
+          "f1": 96.53329140790818,
+          "aligned_accuracy": 96.53329140790818
+        },
+        "Lemmas": {
+          "precision": 98.6675575819511,
+          "recall": 98.6675575819511,
+          "f1": 98.6675575819511,
+          "aligned_accuracy": 98.6675575819511
+        },
+        "UAS": {
+          "precision": 94.39509472525745,
+          "recall": 94.39509472525745,
+          "f1": 94.39509472525745,
+          "aligned_accuracy": 94.39509472525745
+        },
+        "LAS": {
+          "precision": 92.83861331656317,
+          "recall": 92.83861331656317,
+          "f1": 92.83861331656317,
+          "aligned_accuracy": 92.83861331656317
+        },
+        "CLAS": {
+          "precision": 90.75608324091591,
+          "recall": 90.6969163569985,
+          "f1": 90.72649015260205,
+          "aligned_accuracy": 90.6969163569985
+        },
+        "MLAS": {
+          "precision": 87.037641072477,
+          "recall": 86.98089836364822,
+          "f1": 87.00926046693623,
+          "aligned_accuracy": 86.98089836364822
+        },
+        "BLEX": {
+          "precision": 89.23608845978211,
+          "recall": 89.17791251059391,
+          "f1": 89.20699100039128,
+          "aligned_accuracy": 89.17791251059391
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "SL",
+      "model": "postelein",
+      "training_condition": "writtenandspokentrain",
+      "test_condition": "spokentest",
+      "source_test_condition": "spokentest",
+      "gold_cohort": "SL:spokentest",
+      "gold_file": "am_benchmark/source/gold/sl_gold_test_spoken_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/postelein_writtenandspokentrain_spokentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "7192fa2003550eb739d7aa3f38fc35fff5c1834829473fd66f9965b72b1e0354",
+      "prediction_sha256": "5d62a123761e40edb0725408bd92d1170b98f652ff7324bafe7ea4972ca0c02e",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 98.65419907366949,
+          "recall": 98.65419907366949,
+          "f1": 98.65419907366949,
+          "aligned_accuracy": 98.65419907366949
+        },
+        "XPOS": {
+          "precision": 97.6055230271782,
+          "recall": 97.6055230271782,
+          "f1": 97.6055230271782,
+          "aligned_accuracy": 97.6055230271782
+        },
+        "UFeats": {
+          "precision": 90.06379445949489,
+          "recall": 90.06379445949489,
+          "f1": 90.06379445949489,
+          "aligned_accuracy": 90.06379445949489
+        },
+        "AllTags": {
+          "precision": 88.37717381805471,
+          "recall": 88.37717381805471,
+          "f1": 88.37717381805471,
+          "aligned_accuracy": 88.37717381805471
+        },
+        "Lemmas": {
+          "precision": 98.12112208336976,
+          "recall": 98.12112208336976,
+          "f1": 98.12112208336976,
+          "aligned_accuracy": 98.12112208336976
+        },
+        "UAS": {
+          "precision": 87.33723673861749,
+          "recall": 87.33723673861749,
+          "f1": 87.33723673861749,
+          "aligned_accuracy": 87.33723673861749
+        },
+        "LAS": {
+          "precision": 84.51455038014507,
+          "recall": 84.51455038014507,
+          "f1": 84.51455038014507,
+          "aligned_accuracy": 84.51455038014507
+        },
+        "CLAS": {
+          "precision": 80.96896290688872,
+          "recall": 80.49367850692354,
+          "f1": 80.73062117895691,
+          "aligned_accuracy": 80.49367850692354
+        },
+        "MLAS": {
+          "precision": 67.17638152914459,
+          "recall": 66.78205900060205,
+          "f1": 66.97863989735075,
+          "aligned_accuracy": 66.78205900060205
+        },
+        "BLEX": {
+          "precision": 78.667676003028,
+          "recall": 78.2059000602047,
+          "f1": 78.43610838553853,
+          "aligned_accuracy": 78.2059000602047
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "SL",
+      "model": "postelein",
+      "training_condition": "writtenandspokentrain",
+      "test_condition": "writtentest",
+      "source_test_condition": "writtentest",
+      "gold_cohort": "SL:writtentest",
+      "gold_file": "am_benchmark/source/gold/sl_gold_test_written_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/postelein_writtenandspokentrain_writtentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "c14d5d2f4f20a7ad43e0f598a2e18c5e41f08364ab36be1c87d6d9eae7f5c8b0",
+      "prediction_sha256": "797ff1809f80dfe87f1f562541258274a85538ae36abe9df3577aeee95e8a34f",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 99.01344233943873,
+          "recall": 99.01344233943873,
+          "f1": 99.01344233943873,
+          "aligned_accuracy": 99.01344233943873
+        },
+        "XPOS": {
+          "precision": 97.66134737835075,
+          "recall": 97.66134737835075,
+          "f1": 97.66134737835075,
+          "aligned_accuracy": 97.66134737835075
+        },
+        "UFeats": {
+          "precision": 92.65780992060373,
+          "recall": 92.65780992060373,
+          "f1": 92.65780992060373,
+          "aligned_accuracy": 92.65780992060373
+        },
+        "AllTags": {
+          "precision": 91.490448864083,
+          "recall": 91.490448864083,
+          "f1": 91.490448864083,
+          "aligned_accuracy": 91.490448864083
+        },
+        "Lemmas": {
+          "precision": 96.6512066661426,
+          "recall": 96.6512066661426,
+          "f1": 96.6512066661426,
+          "aligned_accuracy": 96.6512066661426
+        },
+        "UAS": {
+          "precision": 95.31483373948589,
+          "recall": 95.31483373948589,
+          "f1": 95.31483373948589,
+          "aligned_accuracy": 95.31483373948589
+        },
+        "LAS": {
+          "precision": 93.81337945130099,
+          "recall": 93.81337945130099,
+          "f1": 93.81337945130099,
+          "aligned_accuracy": 93.81337945130099
+        },
+        "CLAS": {
+          "precision": 91.87569222750668,
+          "recall": 91.93558902144859,
+          "f1": 91.90563086548488,
+          "aligned_accuracy": 91.93558902144859
+        },
+        "MLAS": {
+          "precision": 81.42550003257541,
+          "recall": 81.47858400156464,
+          "f1": 81.45203336809176,
+          "aligned_accuracy": 81.47858400156464
+        },
+        "BLEX": {
+          "precision": 87.09362173431494,
+          "recall": 87.15040093878349,
+          "f1": 87.12200208550573,
+          "aligned_accuracy": 87.15040093878349
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
       "language": "SL",
       "model": "spacy",
       "training_condition": "default",
@@ -2580,7 +4403,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "SL:spokentest",
       "gold_file": "am_benchmark/source/gold/sl_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/SL/spacy_default_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/spacy_default_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -2681,7 +4504,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "SL:writtentest",
       "gold_file": "am_benchmark/source/gold/sl_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/SL/spacy_default_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/spacy_default_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -2782,7 +4605,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "SL:spokentest",
       "gold_file": "am_benchmark/source/gold/sl_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/SL/spacy_writtenandspokentrain_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/spacy_writtenandspokentrain_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -2883,7 +4706,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "SL:writtentest",
       "gold_file": "am_benchmark/source/gold/sl_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/SL/spacy_writtenandspokentrain_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/spacy_writtenandspokentrain_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -2984,7 +4807,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "SL:spokentest",
       "gold_file": "am_benchmark/source/gold/sl_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/SL/spacy_writtentrain_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/spacy_writtentrain_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -3085,7 +4908,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "SL:writtentest",
       "gold_file": "am_benchmark/source/gold/sl_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/SL/spacy_writtentrain_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/spacy_writtentrain_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -3186,7 +5009,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "SL:spokentest",
       "gold_file": "am_benchmark/source/gold/sl_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/SL/stanza_default_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/stanza_default_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -3287,7 +5110,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "SL:writtentest",
       "gold_file": "am_benchmark/source/gold/sl_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/SL/stanza_default_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/stanza_default_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -3388,7 +5211,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "SL:spokentest",
       "gold_file": "am_benchmark/source/gold/sl_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/SL/stanza_writtenandspokentrain_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/stanza_writtenandspokentrain_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -3489,7 +5312,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "SL:writtentest",
       "gold_file": "am_benchmark/source/gold/sl_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/SL/stanza_writtenandspokentrain_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/stanza_writtenandspokentrain_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -3590,7 +5413,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "spokentest",
       "gold_cohort": "SL:spokentest",
       "gold_file": "am_benchmark/source/gold/sl_gold_test_spoken_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/SL/stanza_writtentrain_spokentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/stanza_writtentrain_spokentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -3691,7 +5514,7 @@ window.AM_BENCHMARK_RESULTS = {
       "source_test_condition": "writtentest",
       "gold_cohort": "SL:writtentest",
       "gold_file": "am_benchmark/source/gold/sl_gold_test_written_final_clean.conllu",
-      "prediction_file": "am_benchmark/source/SL/stanza_writtentrain_writtentest_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/stanza_writtentrain_writtentest_clean.conllu",
       "gold_status": "AUTHORITATIVE",
       "result_status": "success",
       "repeat_deterministic": "true",
@@ -3778,6 +5601,208 @@ window.AM_BENCHMARK_RESULTS = {
           "recall": 84.50355303474802,
           "f1": 84.48702907052535,
           "aligned_accuracy": 84.50355303474802
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "SL",
+      "model": "trankit",
+      "training_condition": "writtenandspokentrain",
+      "test_condition": "spokentest",
+      "source_test_condition": "spokentest",
+      "gold_cohort": "SL:spokentest",
+      "gold_file": "am_benchmark/source/gold/sl_gold_test_spoken_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/trankit_writtenandspokentrain_spokentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "7192fa2003550eb739d7aa3f38fc35fff5c1834829473fd66f9965b72b1e0354",
+      "prediction_sha256": "aea2a111a1384b0c7aebe4f1116b8525efa6a4d2f4d3136ac136921806f1b10b",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 98.83771738180546,
+          "recall": 98.83771738180546,
+          "f1": 98.83771738180546,
+          "aligned_accuracy": 98.83771738180546
+        },
+        "XPOS": {
+          "precision": 97.78030236826008,
+          "recall": 97.78030236826008,
+          "f1": 97.78030236826008,
+          "aligned_accuracy": 97.78030236826008
+        },
+        "UFeats": {
+          "precision": 97.92012584112558,
+          "recall": 97.92012584112558,
+          "f1": 97.92012584112558,
+          "aligned_accuracy": 97.92012584112558
+        },
+        "AllTags": {
+          "precision": 97.20353054268985,
+          "recall": 97.20353054268985,
+          "f1": 97.20353054268985,
+          "aligned_accuracy": 97.20353054268985
+        },
+        "Lemmas": {
+          "precision": 98.61924320545312,
+          "recall": 98.61924320545312,
+          "f1": 98.61924320545312,
+          "aligned_accuracy": 98.61924320545312
+        },
+        "UAS": {
+          "precision": 89.65306300795245,
+          "recall": 89.65306300795245,
+          "f1": 89.65306300795245,
+          "aligned_accuracy": 89.65306300795245
+        },
+        "LAS": {
+          "precision": 87.35471467272569,
+          "recall": 87.35471467272569,
+          "f1": 87.35471467272569,
+          "aligned_accuracy": 87.35471467272569
+        },
+        "CLAS": {
+          "precision": 84.94231936854888,
+          "recall": 84.22636965683323,
+          "f1": 84.58282950423217,
+          "aligned_accuracy": 84.22636965683323
+        },
+        "MLAS": {
+          "precision": 81.14754098360656,
+          "recall": 80.4635761589404,
+          "f1": 80.80411124546553,
+          "aligned_accuracy": 80.4635761589404
+        },
+        "BLEX": {
+          "precision": 83.12082574377656,
+          "recall": 82.42022877784467,
+          "f1": 82.76904474002419,
+          "aligned_accuracy": 82.42022877784467
+        }
+      }
+    },
+    {
+      "result_scope": "BENCHMARK EVALUATION",
+      "gold_provenance_notice": "AUTHORITATIVE GOLD CONFIRMED",
+      "benchmark_use_notice": "",
+      "language": "SL",
+      "model": "trankit",
+      "training_condition": "writtenandspokentrain",
+      "test_condition": "writtentest",
+      "source_test_condition": "writtentest",
+      "gold_cohort": "SL:writtentest",
+      "gold_file": "am_benchmark/source/gold/sl_gold_test_written_final_clean.conllu",
+      "prediction_file": "am_benchmark/source_2026-12-02/SL/trankit_writtenandspokentrain_writtentest_clean.conllu",
+      "gold_status": "AUTHORITATIVE",
+      "result_status": "success",
+      "repeat_deterministic": "true",
+      "evaluator_file": "scripts/conll18_ud_eval_tag-based.py",
+      "evaluator_sha256": "e7eb23ce69747e5c9176f55fffe47dcddc8c1774c9703c1f2f16e6848f96fa95",
+      "gold_sha256": "c14d5d2f4f20a7ad43e0f598a2e18c5e41f08364ab36be1c87d6d9eae7f5c8b0",
+      "prediction_sha256": "59ca37650d0d4e8335e974e179ef67be31811752ade627b7147c04a76c2a2c99",
+      "error_message": "",
+      "metrics": {
+        "Tokens": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Sentences": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "Words": {
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "aligned_accuracy": null
+        },
+        "UPOS": {
+          "precision": 99.13921861488876,
+          "recall": 99.13921861488876,
+          "f1": 99.13921861488876,
+          "aligned_accuracy": 99.13921861488876
+        },
+        "XPOS": {
+          "precision": 98.21161858344469,
+          "recall": 98.21161858344469,
+          "f1": 98.21161858344469,
+          "aligned_accuracy": 98.21161858344469
+        },
+        "UFeats": {
+          "precision": 98.23127112648376,
+          "recall": 98.23127112648376,
+          "f1": 98.23127112648376,
+          "aligned_accuracy": 98.23127112648376
+        },
+        "AllTags": {
+          "precision": 97.783193145193,
+          "recall": 97.783193145193,
+          "f1": 97.783193145193,
+          "aligned_accuracy": 97.783193145193
+        },
+        "Lemmas": {
+          "precision": 97.85394230013364,
+          "recall": 97.85394230013364,
+          "f1": 97.85394230013364,
+          "aligned_accuracy": 97.85394230013364
+        },
+        "UAS": {
+          "precision": 96.20705919345963,
+          "recall": 96.20705919345963,
+          "f1": 96.20705919345963,
+          "aligned_accuracy": 96.20705919345963
+        },
+        "LAS": {
+          "precision": 95.04362864554673,
+          "recall": 95.04362864554673,
+          "f1": 95.04362864554673,
+          "aligned_accuracy": 95.04362864554673
+        },
+        "CLAS": {
+          "precision": 93.55154202255981,
+          "recall": 93.53934415542082,
+          "f1": 93.54544269135481,
+          "aligned_accuracy": 93.53934415542082
+        },
+        "MLAS": {
+          "precision": 90.80002608071983,
+          "recall": 90.78818697437903,
+          "f1": 90.79410614160908,
+          "aligned_accuracy": 90.78818697437903
+        },
+        "BLEX": {
+          "precision": 90.44141618308666,
+          "recall": 90.4296238346698,
+          "f1": 90.43551962446213,
+          "aligned_accuracy": 90.4296238346698
         }
       }
     }
