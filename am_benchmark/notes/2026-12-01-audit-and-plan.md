@@ -1,0 +1,295 @@
+# Audit and implementation plan — 1 December 2026
+
+## Where this stands (2 December 2026)
+
+- **Done:** audit (§2) and plan (§4). Only this note was committed.
+- **Paused:** no implementation phase has started.
+- **Waiting on Nives:**
+  - a zip of Aaron's Drive folder (it needs a sign-in);
+  - approval to send Aaron and KD the working link (Phase 0.1);
+  - whether to send them the questions in §5.
+- **Next step when resuming:** Phase 0.1, then Phase 1 with the zip.
+
+Audit scope: nothing was regenerated, redeployed or sent, and no original data was
+modified. Every check below was read-only; evaluator runs
+were done in memory from a scratch script, with the unmodified
+`scripts/conll18_ud_eval_tag-based.py`.
+
+Labels used below: **[verified]** = checked today, with the evidence named;
+**[inferred]** = follows from verified facts but not confirmed by Aaron or KD;
+**[unknown]** = cannot be checked from here.
+
+## 1. New correspondence
+
+This repository is public, so the emails are summarised here, not quoted, and the
+link to Aaron's shared folder is left out (it is in his email).
+
+### KD, 12 October 2026
+
+- The new version (v2) looks good, except that lemma and morphological
+  (feature) error pairs do not open the pop-up with example sentences.
+- Detailed comments (e.g. removing redundant text) are deferred until Aaron has
+  supplied all data and looked at the current UX.
+
+### Aaron, 26 November 2026
+
+- His pipeline is now officially named **POSTELEIN** (POSTagging, fEature
+  prediction, Lemmatisation and dEpendency INformation).
+- Updated predictions are in his shared Drive folder. He removed "the one from a
+  single model"; all predictions should now align, **except UDPipe 2 for Dutch
+  spoken**, which went wrong.
+- The tools now run as a single pipeline (bash script); reuse through TextLens
+  is being discussed.
+- POSTELEIN uses multilingual ModernBERT embeddings; monolingual alternatives
+  (e.g. NeoBERT) are possible future work.
+
+**Deadline:** Aaron aims to finish the paper by the end of December 2026 for an ACL
+(ARR) submission. Findings in §2.4 and §2.8 affect numbers in the paper's Table 3.
+
+## 2. Findings
+
+### 2.1 What changed since the version Aaron and KD saw
+
+- **[verified] No code or data change.** No commit has touched `am_benchmark/`,
+  `tables/am_benchmark/` or `tables/am_benchmark_v2/` since `f39f40f`
+  (2026-09-30). Later commits are v6 (Slovenian CJVT table) and hosting only.
+- **[verified] The link Aaron and KD have is dead.** Every path on
+  `https://conllu-tag-based-eval-table.netlify.app/` returns Netlify's 404 "Not
+  Found" page (checked 2026-12-01). Commit `0e75329` (2026-11-02) records that this
+  Netlify site was replaced by `wip.nhull.eu`.
+- **[verified] The prototype is live at `https://wip.nhull.eu/eval/am_benchmark_v2/`.**
+  `index.html`, `app.js`, `analysis.js`, `styles.css` and the shared
+  `am_benchmark/data/` files there are byte-identical to `HEAD`. The wip site
+  builds from git-tracked `tables/` on `main` (`.github/workflows/update-wip.yml`).
+- **[verified] Consequence of building from git:** the gitignored Dutch spoken files
+  (`am_benchmark_v2/data/examples/*`, `am_benchmark_v2/data/layers/NL-spokentest-*`)
+  return 404 on wip. Dutch spoken runs therefore show no lemma or feature error
+  tables and no examples. This matches the licence policy.
+- **[unknown]** Whether the old Netlify deploy (made from the local folder?)
+  served those gitignored Dutch spoken files cannot be checked now that the site
+  is gone. If it was deployed with the Netlify CLI from the working tree, they
+  were public until early November.
+
+### 2.2 Reproducibility of the published results
+
+- **[verified]** All 36 rows of `reports/authoritative_spacy_stanza_results.tsv`
+  reproduce exactly: 10 metrics × 36 runs = 360 values, 0 differences. Gold,
+  prediction and evaluator SHA-256 all match the stored hashes.
+- **[verified]** The six supplied gold files in `source/gold/` are byte-identical
+  to the copies in the Windows Downloads folder.
+
+### 2.3 Aaron's updated predictions
+
+- **[verified] Not obtainable from here.** The Drive folder requires a Google
+  sign-in (`embeddedfolderview` → 401; folder URL → redirect to sign-in). No new
+  file exists locally; the newest file in `source/` is from 2026-08-26.
+- **[verified] Old inventory (baseline for the comparison):** 261 physical files →
+  80 source-named runs → 78 canonical runs (`reports/canonical_predictions.tsv`);
+  36 spaCy/Stanza stable, 42 provisional. The old delivery already had **no**
+  `NL UDpipe2 spokentest` file (only `writtentest`); EN has both.
+
+### 2.4 Aaron's pipeline (POSTELEIN) in the old files
+
+The provisional designation is **"Our"** in Aaron's paper Table 3
+(`source/performance-written-kd-sent.png`: `Our (W)`, `Our (W+S)`, `Our (W+D)`).
+Neither interface names it; the old files name its components.
+
+- **[verified] `diaparser` = POSTELEIN's parser only.** Its files score 100.0 on
+  UPOS, XPOS, AllTags and Lemmas, so those columns are gold copies. Its written-test
+  LAS matches the "Our" LAS in all six cells: EN 91.9 (W) / 92.8 (W+S),
+  NL 93.4 (W) / 93.1 (W+D), SL 93.5 (W) / 93.8 (W+S).
+- **[verified] `singletaskXPOSclassification` = POSTELEIN's XPOS/feature tagger
+  only.** UPOS, Lemmas and LAS are 100.0, so those columns are gold copies. XPOS and
+  AllTags match "Our (W+S|W+D)" XPOS/Feats in all three languages (EN 98.7/98.7,
+  NL 97.0/97.0, SL 97.4/97.4).
+- **[verified]** No local written-test run reproduces the "Our" UPOS and Lemma
+  values (EN 96.0/93.0, NL 98.0/95.0, SL 99.0/96.7).
+- **[inferred]** `singletaskXPOS` (no "classification") is a further tagger variant;
+  it may be "the one from a single model" that Aaron removed. To be checked against
+  the new inventory.
+- **Consequence:** the README's "78 structurally usable" is true structurally, but
+  these 12 component runs (`diaparser`, `singletaskXPOS*`) are not complete
+  predictions. Scoring them as whole runs would report gold copies as 100 %. They
+  were never displayed, so nothing published is wrong.
+- **[verified] Documentation error:** `reports/kd_written_table_crosscheck.md` says
+  `Our (W)` and `Our (W+S)` are "KD's own system, for which we hold no predictions".
+  They are Aaron's pipeline, and we hold its components.
+
+### 2.5 KD's pop-up bug
+
+- **[verified] Reproduced on the live page, all 36 runs** (Playwright, Chromium,
+  1440 px): in Morphology, *Part of speech* rows open examples (except Dutch spoken,
+  by licence policy); *Lemmas* and *Features* rows never do (0 activatable rows in
+  all runs).
+- **[verified] Cause: never implemented, not a regression.**
+  `tables/am_benchmark_v2/analysis.js:2033-2077` builds both sections without an
+  `onActivate` handler. The example files (`build_examples_data.py`) store only
+  UPOS, XPOS and dependency patterns. The v2 README ("Rows in the feature and lemma
+  tables do not open example sentences") and the QA prompt both list this as known.
+  KD either did not see that note or expects the feature.
+
+### 2.6 Other regression checks (live page)
+
+- **[verified]** All 36 runs load with no application error; syntax relation and
+  error-type rows open examples (EN, NL, SL); Escape closes the panel; no horizontal
+  scroll at 360 px and 768 px.
+- **[verified] Console noise:** every run load logs a 404 for
+  `am_benchmark_v2/data/examples/index.json` (gitignored). The page handles it;
+  the QA checklist asks for a clean console.
+- **[verified] Gap:** Dutch spoken has no *Features* error table on the live page,
+  because its layer file is gitignored as a whole for the lemma pairs. Feature pairs
+  are labels only (`Case=Nom → Case=Acc`), which the feedback note treats as
+  licence-safe.
+- **[unknown]** Whether the 2026-09-29 QA review (`notes/qa/`, untracked) was run.
+  No report was found.
+
+### 2.7 Terminology
+
+- **[verified]** The Dutch *test* label is normalised (`dialecttest` →
+  `spokentest`). The Dutch *training* label is not: `diaparser` uses
+  `writtenanddialecttrain`, all other Dutch runs `writtenandspokentrain`, and the
+  paper writes `W+D`.
+- **[inferred]** Same training data under two names. This needs Aaron's
+  confirmation before it is merged.
+
+### 2.8 Methodological issues still open (from `reports/label_audit.md`, 2026-09-26)
+
+Still undecided; the v2 table only footnotes them (a/b/c):
+
+- spaCy default writes `ROOT` instead of `root` (LAS lower by 2.9–8.3 points).
+- English spaCy default uses ClearNLP labels, not UD (UAS/LAS not comparable).
+- spaCy trained on W or W+S predicts no features (UFeats/AllTags/MLAS meaningless).
+- Dutch spoken gold marks `Mood=Ind` and `PronType=Art`; Dutch written gold does not.
+- The paper's "Feats" column is the evaluator's AllTags, not UFeats
+  (`kd_written_table_crosscheck.md`, 9/9 vs 0/9).
+- **[unknown]** Whether Aaron and KD were told. All of these affect the paper.
+
+## 3. Confirmed requirements and optional improvements
+
+**Confirmed (from correspondence or earlier decisions):**
+
+1. Use Aaron's supplied `gold_` files.
+2. Use the updated predictions; compare old and new inventories first.
+3. Dutch `spoken` = `dialect`: one test cohort, one name.
+4. Exclude invalid files (Dutch spoken UDPipe 2 per Aaron), and document each exclusion.
+5. Keep EN/NL/SL × tools × training × test comparisons.
+6. Rename Aaron's pipeline to POSTELEIN.
+7. Lemma and feature error rows open example sentences (KD).
+8. Dutch spoken sentences stay unpublished until its source and licence are known.
+
+**Deferred by KD:** detailed UX comments, e.g. removing redundant text.
+
+**Optional (proposed, not requested):** publish Dutch spoken feature errors without
+its lemma pairs; remove the console 404; mention ModernBERT in the system
+description.
+
+## 4. Implementation plan
+
+Each phase ends at a review point. Nothing is deployed or sent without approval.
+
+### Phase 0 — now, no new data needed
+- 0.1 Send Aaron and KD the working link
+  (`https://wip.nhull.eu/eval/am_benchmark_v2/`). *Needs approval.*
+- 0.2 Ask the questions in §5.
+
+### Phase 1 — intake of the new delivery
+- 1.1 Download the Drive folder as a zip (needs a signed-in browser). Unpack it
+  into a new directory, e.g. `am_benchmark/source_2026-11-26/`. Never into
+  `source/`, which stays the immutable baseline. Record the zip's SHA-256, the
+  file list and the Drive modification dates in `reports/2026-11-26/intake.md`.
+  Add `/am_benchmark/source_*/` to `.gitignore`.
+- 1.2 Add `--source-dir` and `--report-dir` to `audit_source.py` and
+  `resolve_source.py`, with defaults unchanged, so a rerun on the old `source/`
+  reproduces the current reports byte-for-byte. Check that before using the new
+  options.
+- 1.3 Run the audit and resolution on the new directory into `reports/2026-11-26/`.
+- 1.4 New script `compare_deliveries.py`, keyed on (language, model, training,
+  test). For each run: added / removed / byte-identical / changed. For changed
+  runs: column-level change counts and ID/FORM identity. Also: `_clean`
+  vs raw availability, and naming (is it `postelein_*`? is `dialect` still used?).
+
+### Phase 2 — validation of every new run
+- 2.1 Language and test-set identity: ordered FORM fingerprint and `sent_id`
+  sequence against the six gold cohorts (`testset_identification.md` hashes).
+- 2.2 Token alignment and gold correspondence: the existing structural gate and
+  evaluator compatibility (`build_gold_requirements.py`).
+- 2.3 Label vocabulary: `audit_labels.py` on all runs.
+- 2.4 New check, **gold-copy detection**: flag any annotation column that equals
+  gold on 100 % of words (as in §2.4), and any column that is empty or `_`
+  throughout. Flagged columns are reported as "not predicted", never scored.
+- 2.5 Dutch spoken UDPipe 2: run 2.1–2.4 and report what fails. Exclude it on
+  Aaron's statement either way. Record the exclusion in
+  `excluded_or_ambiguous_files.tsv`, the README and the interface's data notes.
+  No repair or transformation.
+- 2.6 Coverage matrix: language × system × training × test, marking missing,
+  excluded and present runs. Check that every run used for *Compare with* has its
+  other-modality counterpart.
+
+### Phase 3 — evaluation (methodology unchanged)
+- 3.1 Decide with Aaron which systems are final. Today `STABLE_MODELS =
+  {"spacy", "stanza"}` is hard-coded in `run_benchmark_evaluation.py`. Replace it
+  with an explicit list that cites Aaron's 26 November message, once confirmed.
+- 3.2 Evaluate with the unchanged evaluator and `--repeat-check`, into a new
+  results TSV. Keep the 36-row TSV. If the spaCy/Stanza files are byte-identical
+  to the old ones, their scores must reproduce exactly. If they are not, report the
+  differences before replacing anything.
+
+### Phase 4 — POSTELEIN naming
+- 4.1 One canonical model id `postelein`. If the new files still come as
+  components, record the component names in provenance only.
+- 4.2 Display label: add it to `LABELS.model` in `tables/am_benchmark_v2/app.js`
+  (and `tables/am_benchmark/app.js` if v1 stays online). Use the spelling Aaron
+  confirms ("POSTELEIN" or "Postelein").
+- 4.3 Documentation: `am_benchmark/README.md` (systems list),
+  `am_benchmark/scripts/README.md`, the reproducibility tab text, and a dated
+  correction in `kd_written_table_crosscheck.md` (§2.4). Mention ModernBERT in the
+  system description only if Aaron agrees; NeoBERT goes in these notes only.
+
+### Phase 5 — lemma and feature examples (KD's report)
+- 5.1 Generator: extend `build_examples_data.py` to write `lemma` and `feats`
+  patterns, for allowlisted cohorts only, with the same alignment, the same
+  25-example cap and the same pair definitions as `build_layer_errors_v2.py`.
+  Store keys as arrays, not `__to__` strings, because lemmas can contain
+  underscores. Version the schema.
+- 5.2 Interface: add `onActivate` and a `collectExamples` branch for both sections
+  in `analysis.js`, and panel titles. Feature rows are single-feature pairs, so the
+  highlighted word shows the full FEATS on both sides.
+- 5.3 Tests: per-pattern totals equal the table row counts; Dutch spoken stays
+  non-interactive, with the existing licence note.
+- 5.4 Optional, needs a decision: split the layer file so Dutch spoken feature
+  errors (labels only) are published while its lemma pairs stay local.
+
+### Phase 6 — regression QA
+- Run the checklist in `notes/qa/2026-09-29-v2-qa-prompt.md` against a local
+  server, plus the probe used today (all runs, console, widths). Fix the
+  `data/examples/index.json` 404.
+
+### Phase 7 — documentation
+- Update `am_benchmark/README.md`, `tables/am_benchmark_v2/README.md`,
+  `reports/source_resolution.md` (regenerated) and `gold_questions.md` with the
+  decisions taken.
+
+### Phase 8 — publication (only after review)
+- Push to `main` (the wip site rebuilds), check the live site, then send the link.
+
+## 5. Open questions
+
+**For Aaron**
+1. Access to the Drive folder, or a zip of it. Do the new files replace the old
+   delivery completely? Are the `_clean` files still the ones to use?
+2. "I removed the one from a single model": which run(s)?
+3. POSTELEIN: does it now write all layers (UPOS, XPOS, FEATS, LEMMA, HEAD, DEPREL)
+   in one file? For which training conditions? How should the name be written?
+4. Dutch training: are `writtenanddialecttrain` and `writtenandspokentrain` the same data?
+5. Dutch spoken UDPipe 2: exclude it, or wait for a fixed file before the deadline?
+6. Which systems are final (KD expected about four)?
+7. Corpus and licence of the Dutch spoken test set (GCND?).
+8. The label-audit findings (§2.8): known to you? Do they change the paper?
+
+**For KD**
+9. XPOS: keep it in the overview table?
+10. When should the deferred UX comments be collected?
+
+**For Nives**
+11. Was the old Netlify site deployed from the working tree (§2.1)?
+12. Was the 2026-09-29 QA review run?
