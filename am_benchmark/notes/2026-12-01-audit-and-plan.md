@@ -9,14 +9,20 @@
   page (wip repo `f586a1a`, entry "v2, 30 Sep 2026, updated 2 Dec 2026"). The
   live page was checked: app, data and new example files are identical to the
   repository, and the Dutch spoken files return 404.
-- **Link for Aaron and KD:** https://wip.nhull.eu/eval/am_benchmark_v2/ (send it
-  if not done yet).
+- **Sent to Aaron and KD (2 December 2026):** the new link, with a short note on
+  the POSTELEIN scores and a question about the Dutch spoken licence (§8).
+  Waiting for Aaron's reply.
 - **Default taken, reversible:** every system in the 2 December delivery is
   treated as final, so the interface shows all 56 runs.
-- **Still open:** the questions in §5 that were not answered, the name spelling
-  (POSTELEIN or Postelein), and whether the SL UDPipe models are UDPipe 2. Tell
-  Aaron about the POSTELEIN AllTags difference from the paper (§6) and the
-  lemmatiser observation (§7).
+- **Still open:**
+  - Aaron's answer on the Dutch spoken source and licence. If it can be shared,
+    publish its examples and lemma/feature tables (remove the gitignore entries;
+    `build_examples_data.py` needs a `COHORT_SOURCES` entry).
+  - Whether the SL UDPipe models are UDPipe 2 (display names say "UDPipe (SSJ
+    model)").
+  - The other §5 questions. "POSTELEIN" in capitals was kept as the display name.
+  - Not raised with Aaron: the lemmatiser observation (§7) and a possible copy
+    error in Table 3 (§8).
 
 Audit scope: nothing was regenerated, redeployed or sent, and no original data was
 modified. Every check below was read-only; evaluator runs
@@ -441,3 +447,40 @@ EN Lemmas score (93.04 written).
 python3 -m http.server 8000 --bind 127.0.0.1 --directory tables
 # http://127.0.0.1:8000/am_benchmark_v2/
 ~~~
+
+## 8. Email to Aaron and KD (2 December 2026)
+
+Sent by Nives (summary). The tool has moved to the wip link; it has all runs of
+the final delivery, including POSTELEIN and Dutch spoken UDPipe 2.
+
+Compared with the August version of Table 3, POSTELEIN's LAS and lemmas match but
+some tagging scores differ. As far as can be told, the tool's UFeats is features
+only, while the table's Feats seems to be the evaluator's AllTags.
+
+Lemma and feature errors open example sentences, not yet for Dutch spoken. The
+email asks whether its source and licence allow sharing. It also offers changes
+to the website and numbers, tables or figures for the paper.
+
+**Before sending, an independent check [verified]** (a separate agent,
+recomputing from the raw files, not given our numbers):
+- All 56 runs were recomputed with the evaluator, with 0 differences from the live
+  bundle. The displayed table matches. The live app and data files are identical
+  to the repository.
+- The old Netlify link returns 404 and the new link works.
+- The POSTELEIN files are genuine full-pipeline output: no column is copied from
+  gold.
+- Against Table 3, POSTELEIN's LAS and Lemmas round to the table values in all
+  three languages.
+- The table's Feats equals AllTags for all 25 other rows (UFeats 0 of 25).
+- POSTELEIN's AllTags is lower than the table's Feats by 2.5 (EN), 4.8 (NL) and
+  5.9 (SL) points. Its UPOS is higher for EN (98.74 against 96.0) and NL (98.23
+  against 98.0), and its SL XPOS is higher (97.66 against 97.4).
+- Lemma/feature example panels: 11 runs and 985 examples checked against the
+  files; all correct. Not available for the 9 Dutch spoken runs (by design).
+- The checker's scratch outputs (scores, screenshots) are in the session
+  scratchpad, not kept.
+
+**Not raised in the email:** in Table 3 the "Our" Feats values equal its XPOS
+values in all three languages. For EN, Feats (98.7) is above UPOS (96.0), which is
+impossible if Feats is AllTags, so it is probably a copy error in the table.
+Mention it only if Aaron asks for a comparison.
