@@ -4,9 +4,13 @@
 
 - **Done:** audit (§2) and plan (§4). Only this note was committed.
 - **Paused:** no implementation phase has started.
+- **New from Aaron (2 Dec):** a final Dutch spoken UDPipe 2 file is in the Drive
+  folder, the delivery is complete, and the old link does not work for him (§1).
 - **Waiting on Nives:**
-  - a zip of Aaron's Drive folder (it needs a sign-in);
-  - approval to send Aaron and KD the working link (Phase 0.1);
+  - a zip of Aaron's Drive folder (it needs a sign-in), downloaded after
+    2 December so it includes the final Dutch UDPipe 2 file;
+  - sending Aaron and KD the working link (Phase 0.1), since Aaron reports the
+    old one broken;
   - whether to send them the questions in §5.
 - **Next step when resuming:** Phase 0.1, then Phase 1 with the zip.
 
@@ -43,8 +47,18 @@ link to Aaron's shared folder is left out (it is in his email).
 - POSTELEIN uses multilingual ModernBERT embeddings; monolingual alternatives
   (e.g. NeoBERT) are possible future work.
 
+### Aaron, 2 December 2026
+
+- He has added the **final version of the Dutch UDPipe 2 results** to the Drive
+  folder. He believes that completes the models.
+- He reports that the evaluation-tool link he has no longer works (see §2.1).
+- He is extending the paper from a short to a long paper, possibly with room for
+  error analysis.
+
 **Deadline:** Aaron aims to finish the paper by the end of December 2026 for an ACL
 (ARR) submission. Findings in §2.4 and §2.8 affect numbers in the paper's Table 3.
+A long paper with error analysis makes the interface's error tables (Phase 5) and
+the label-audit issues (§2.8) more relevant to it.
 
 ## 2. Findings
 
@@ -217,10 +231,12 @@ Each phase ends at a review point. Nothing is deployed or sent without approval.
 - 2.4 New check, **gold-copy detection**: flag any annotation column that equals
   gold on 100 % of words (as in §2.4), and any column that is empty or `_`
   throughout. Flagged columns are reported as "not predicted", never scored.
-- 2.5 Dutch spoken UDPipe 2: run 2.1–2.4 and report what fails. Exclude it on
-  Aaron's statement either way. Record the exclusion in
-  `excluded_or_ambiguous_files.tsv`, the README and the interface's data notes.
-  No repair or transformation.
+- 2.5 Dutch spoken UDPipe 2: Aaron supplied a final version on 2 December.
+  Validate it with 2.1–2.4 like every other run. Any earlier, broken version in
+  the folder stays noncanonical, with its reason recorded in
+  `excluded_or_ambiguous_files.tsv`. Exclude the final file only if it fails a
+  check, and document that in the README and the interface's data notes. No
+  repair or transformation.
 - 2.6 Coverage matrix: language × system × training × test, marking missing,
   excluded and present runs. Check that every run used for *Compare with* has its
   other-modality counterpart.
@@ -281,8 +297,10 @@ Each phase ends at a review point. Nothing is deployed or sent without approval.
 3. POSTELEIN: does it now write all layers (UPOS, XPOS, FEATS, LEMMA, HEAD, DEPREL)
    in one file? For which training conditions? How should the name be written?
 4. Dutch training: are `writtenanddialecttrain` and `writtenandspokentrain` the same data?
-5. Dutch spoken UDPipe 2: exclude it, or wait for a fixed file before the deadline?
-6. Which systems are final (KD expected about four)?
+5. ~~Dutch spoken UDPipe 2: exclude it, or wait for a fixed file?~~ Answered
+   2 December: a final version is in the folder.
+6. The folder now holds all models (Aaron, 2 December). Are all of them final for
+   the table? KD expected about four tools.
 7. Corpus and licence of the Dutch spoken test set (GCND?).
 8. The label-audit findings (§2.8): known to you? Do they change the paper?
 
