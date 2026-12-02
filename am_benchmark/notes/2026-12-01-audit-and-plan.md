@@ -1,19 +1,22 @@
 # Audit and implementation plan — 1 December 2026
 
-## Where this stands (2 December 2026)
+## Where this stands (2 December 2026, published)
 
-- **Done:** audit (§2), plan (§4), Phases 1–3 for the 2 December delivery
-  (§6), and Phases 4–7: interface data, labels, lemma/feature examples, QA and
-  docs (§7). These are committed on the local branch
-  `am-benchmark-2026-12-delivery`, which is **not pushed**. Pushing `tables/` to
-  `main` republishes wip.nhull.eu.
-- **Waiting on Nives:**
-  - review the local page (§7);
-  - then merge to `main` and push (Phase 8), which publishes;
-  - send Aaron and KD the working link if not done yet.
+- **Done:** audit (§2), plan (§4), and all phases for the 2 December delivery:
+  intake, validation and evaluation (§6); interface, labels, lemma/feature
+  examples, QA and docs (§7).
+- **Published 2 December 2026** (Phase 8): `main` at `7b3b151` and the wip start
+  page (wip repo `f586a1a`, entry "v2, 30 Sep 2026, updated 2 Dec 2026"). The
+  live page was checked: app, data and new example files are identical to the
+  repository, and the Dutch spoken files return 404.
+- **Link for Aaron and KD:** https://wip.nhull.eu/eval/am_benchmark_v2/ (send it
+  if not done yet).
 - **Default taken, reversible:** every system in the 2 December delivery is
-  treated as final ("that should be all for the models"), so the interface shows
-  all 56 runs.
+  treated as final, so the interface shows all 56 runs.
+- **Still open:** the questions in §5 that were not answered, the name spelling
+  (POSTELEIN or Postelein), and whether the SL UDPipe models are UDPipe 2. Tell
+  Aaron about the POSTELEIN AllTags difference from the paper (§6) and the
+  lemmatiser observation (§7).
 
 Audit scope: nothing was regenerated, redeployed or sent, and no original data was
 modified. Every check below was read-only; evaluator runs
