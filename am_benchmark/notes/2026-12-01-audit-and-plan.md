@@ -11,13 +11,15 @@
   repository, and the Dutch spoken files return 404.
 - **Sent to Aaron and KD (2 December 2026):** the new link, with a short note on
   the POSTELEIN scores and a question about the Dutch spoken licence (§8).
-  Waiting for Aaron's reply.
+  Aaron replied (§9); answer sent 3 December 2026 (§10). Waiting for Aaron's reply.
 - **Default taken, reversible:** every system in the 2 December delivery is
   treated as final, so the interface shows all 56 runs.
 - **Still open:**
-  - Aaron's answer on the Dutch spoken source and licence. If it can be shared,
-    publish its examples and lemma/feature tables (remove the gitignore entries;
-    `build_examples_data.py` needs a `COHORT_SOURCES` entry).
+  - New spaCy files from Aaron (§9). Rerun the §6 and §7 steps when they arrive.
+  - Dutch spoken sentences: Aaron says examples are fine with a reference, but the
+    corpus licence is restricted (§9). Keep them unpublished until Aaron confirms
+    (§10), and then publish a small selection only, not the current local files.
+  - Aaron's visual guidelines, if there are any, for the final release (§10).
   - Whether the SL UDPipe models are UDPipe 2 (display names say "UDPipe (SSJ
     model)").
   - The other §5 questions. "POSTELEIN" in capitals was kept as the display name.
@@ -484,3 +486,53 @@ recomputing from the raw files, not given our numbers):
 values in all three languages. For EN, Feats (98.7) is above UPOS (96.0), which is
 impossible if Feats is AllTags, so it is probably a copy error in the table.
 Mention it only if Aaron asks for a comparison.
+
+## 9. Aaron's reply (received by 3 December 2026)
+
+Summary:
+
+- Aaron agrees that the paper's "Feats" column is AllTags. There is room for only
+  one of AllTags and UFeats, and the table will probably be updated.
+- Dutch spoken examples may be shown, with a reference to the dataset paper
+  (doi:10.5334/johd.536).
+- The low scores of the fine-tuned spaCy models came from a bug in the morphology
+  files. Aaron is retraining them, will say when the new files are ready, and will
+  also try to fix `ROOT`/`root` in the spaCy default predictions.
+
+**Source of the Dutch spoken test set [verified]: GCND** (Spoken Corpus of the
+Southern Dutch Dialects; Breitbarth et al. 2026, JOHD 12: 64). The recording codes in
+`sent_id` match the corpus's public metadata file (OSF, `3_Metadata_GCND.xlsx`) for
+6193 of 6196 sentences. The other three have truncated codes. This replaces the WEAK
+identification in `reports/testset_identification.md`.
+
+**Licence [verified in the paper]: restricted.** CC-BY-SA for non-commercial use,
+on request; reuse "requires a data transfer agreement" because of voices and
+sensitive content. The open OSF project holds documentation and metadata only, no
+transcripts.
+
+**Size of what we would publish [verified]:** the local example files contain 4986
+of the 6196 test sentences (47,053 of 53,069 tokens), in a public repository and on a
+public page. That is 80 % of the test set, not a few examples. **Not published.**
+Lowering the cap of 25 examples per row does not solve it: one example per row still
+gives over 3000 sentences. The CC-BY 4.0 notice in the paper covers the article only,
+not the corpus.
+
+**Still true after the `ROOT` fix:** English spaCy default uses ClearNLP labels
+(§2.8), so its LAS stays incomparable with UD.
+
+## 10. Email to Aaron (3 December 2026)
+
+Sent by Nives (summary):
+
+- Before the final release, the tool could be adapted to Aaron's visual guidelines,
+  if there are any. It is now basically a copy of the Slovene version.
+- No rush with the spaCy files; everything will be updated once they are ready.
+- Dutch spoken: assumes, as a question, that the data transfer agreement is arranged
+  and that the GCND team is fine with sentences being shown publicly.
+- POSTELEIN on the written test sets (UFeats / AllTags): EN 97.3 / 96.2,
+  NL 94.5 / 92.2, SL 92.7 / 91.5. Rechecked with a fresh evaluator run before sending.
+- Offers the same scores for the other models.
+
+**If the Dutch sentences are confirmed:** publish a small fixed selection only
+(proposed: about 200 sentences covering the most common errors). This is not built
+yet. Cite Breitbarth et al. 2026.
