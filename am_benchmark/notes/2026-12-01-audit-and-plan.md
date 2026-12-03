@@ -12,6 +12,8 @@
 - **Sent to Aaron and KD (2 December 2026):** the new link, with a short note on
   the POSTELEIN scores and a question about the Dutch spoken licence (§8).
   Aaron replied (§9); answer sent 3 December 2026 (§10). Waiting for Aaron's reply.
+- **Requested by Aaron:** comparing errors across selected models (§11). Nives
+  answered on 3 December 2026. Not built; waiting for Aaron's reply.
 - **Default taken, reversible:** every system in the 2 December delivery is
   treated as final, so the interface shows all 56 runs.
 - **Still open:**
@@ -536,3 +538,36 @@ Sent by Nives (summary):
 **If the Dutch sentences are confirmed:** publish a small fixed selection only
 (proposed: about 200 sentences covering the most common errors). This is not built
 yet. Cite Breitbarth et al. 2026.
+
+## 11. Comparing errors across models (3 December 2026)
+
+**Aaron's request (summary):** let users tick two or more models and see which error
+patterns they share and which are specific to one. Frequency alone may not be enough,
+and Aaron is open to ideas on measures.
+
+**Nives's answer (summary, sent 3 December 2026):** probably not a lot of work. For
+each error pattern, show the count for each selected model and how many words all of
+them get wrong in the same way. Asks whether that would work for the analysis.
+
+**Numbers in the email [verified]** (Slovenian spoken, models trained on written +
+spoken; the counts match the live site, the overlap was counted by two scripts):
+
+| Error | POSTELEIN | Stanza | Trankit | Same word in all three |
+|---|---:|---:|---:|---:|
+| VERB → AUX | 16 | 59 | 17 | 9 |
+| parataxis → conj | 22 | 22 | 21 | 5 |
+
+The email gives all of these except the 9.
+
+**For building it:**
+- **[verified]** All 56 runs have the same word IDs and forms as their gold file, so
+  models can be compared word by word within one language and test set.
+- The published error files hold only totals and up to 25 examples per pattern. The
+  overlap needs new word-level data. Labels and word positions are enough, without
+  corpus text: at most about 210 KB compressed per test set for part of speech and
+  dependencies.
+- Some models make more errors overall, so a pattern's share of a model's errors is
+  fairer than its count for finding model-specific errors. Not in the email.
+- **[verified]** English spaCy default: 80–83 % of its relation-label errors use a
+  label that is not in UD (`ROOT` included). They would all look specific to spaCy.
+- spaCy was left out of the examples because Aaron is retraining it (§9).
